@@ -40,6 +40,13 @@
       "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
     },
     {
+      "name": "Exposure Passport",
+      "short_name": "Exposure",
+      "description": "Personal environmental exposure ledger — air quality, breathwork, reports, notifications",
+      "url": "/exposure.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
       "name": "GitHub",
       "short_name": "GitHub",
       "description": "View source code and contribute",

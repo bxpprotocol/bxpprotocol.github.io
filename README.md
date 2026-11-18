@@ -5,7 +5,9 @@ BXP Protocol — Official Website
 ## Files
 
 - `index.html` — Landing page with full protocol overview, quick start, architecture, HRI, citation
-- `breathe.html` — Breathe app (real-time exposure tracker)
+- `exposure.html` — Exposure Passport (unified app: air quality vs WHO thresholds, breathwork pacer with air gating, daily/monthly reports, high-exposure notifications, .bxp.json proof-carrying ledger, export/share)
+- `breather.html` — redirects to Exposure Passport
+- `clinician.html` — redirects to Exposure Passport (export .bxp.json from the app to share with your doctor)
 - `validator.html` — BXP JSON validator & playground
 - `manifest.json` — Web app manifest (PWA)
 - `sitemap.xml` — Search engine sitemap
