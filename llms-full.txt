@@ -498,6 +498,10 @@ Verification MUST follow this exact process:
 5. If hashes do not match: verification.status = "Tampered"
 6. If Ed25519 signature present: verify against device public key
 
+5.5.1a Canonical JSON
+
+Every BXP hash (payloadHash, entryHash) MUST be computed over canonical JSON as defined by RFC 8785: object keys sorted by UTF-16 code units, no insignificant whitespace, strings in raw UTF-8, numbers in ECMAScript form (12.0 is written 12), and NaN/Infinity rejected. Shared test cases are in conformance/canonical_json.json.
+
 5.6 Quality Flags
 
 |  Flag | Code | Description |
@@ -1878,8 +1882,9 @@ VALIDATED; INVALID is never returned); limit (default 1, max 50).
 Example: GET /bxp/v2/nearby?lat=5.6037&lon=-0.187&radiusM=1500&agent=PM2_5
 
 Each result carries distanceM and relevanceScore. Anonymous submissions are stored
-at geohash-5 precision (about 5 km), so their reported position is a cell centre; only
-readings from registered devices resolve to metre-level positions.
+at geohash-5 precision (about 5 km), and by default so are readings from registered devices,
+so the reported position is a cell centre. Nodes with fixed, non-personal sensors can set
+BXP_DEVICE_PRECISION (5-9) for finer positions.
 
 ---
 
@@ -1905,7 +1910,9 @@ are never skipped and a bogus timestamp cannot stall replication.
 A deleted reading arrives as {"readingId": "...", "deleted": true, "deletionProof": "..."}.
 A replica must erase its copy. Every reading carries its origin nodeId.
 
-If the node sets BXP_NODE_SYNC_TOKEN, send Authorization: Bearer <token>.
+Federation is closed by default. Set BXP_NODE_SYNC_TOKEN on the node and send
+Authorization: Bearer <token> with /sync and /nodes/announce. For local testing only,
+BXP_OPEN_FEDERATION=true allows both without a token.
 
 ---
 

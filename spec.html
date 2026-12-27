@@ -536,6 +536,8 @@ BXP:/
 <p>4. If hashes match: <code>verification.status = &quot;Verified&quot;</code></p>
 <p>5. If hashes do not match: <code>verification.status = &quot;Tampered&quot;</code></p>
 <p>6. If Ed25519 signature present: verify against device public key</p>
+<p>#### 5.5.1a Canonical JSON</p>
+<p>Every BXP hash (<code>payloadHash</code>, <code>entryHash</code>) MUST be computed over canonical JSON as defined by RFC 8785: object keys sorted by UTF-16 code units, no insignificant whitespace, strings in raw UTF-8, numbers in ECMAScript form (<code>12.0</code> is written <code>12</code>), and <code>NaN</code>/<code>Infinity</code> rejected. Shared test cases are in <code>conformance/canonical_json.json</code>.</p>
 <h3 id="5-6-quality-flags">5.6 Quality Flags</h3>
 <div class="tblwrap"><table><thead><tr>
 <th>Flag</th>
