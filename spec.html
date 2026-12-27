@@ -1169,6 +1169,79 @@ https://[host]/bxp/v2/
 <p>and bot-pattern behavior. Flagged accounts are suspended</p>
 <p>pending review.</p>
 <p>---</p>
+<h3 id="10-5-personal-exposure-records-proof-carrying-ledger">10.5 Personal Exposure Records — Proof-Carrying Ledger</h3>
+<p>A personal exposure record is a <code>.bxp.json</code> entry that a person</p>
+<p>accumulates on their own device. Unlike node-side readings (§8), which</p>
+<p>are stored and served by a BXP node, personal exposure records live in a</p>
+<p>single append-only ledger file controlled by the individual. Each entry</p>
+<p>carries its own provenance — source, measurement type, location</p>
+<p>precision, and data-quality notes — so the record remains interpretable</p>
+<p>years later, outside any health system, employer, device brand, or</p>
+<p>country&#x27;s platform.</p>
+<p>#### 10.5.1 Record Schema</p>
+<p>A personal exposure record has <code>recordType: &quot;exposure&quot;</code> and carries the</p>
+<p>following fields:</p>
+<div class="tblwrap"><table><thead><tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr><td><code>recordType</code></td><td>string</td><td>YES</td><td>Fixed value <code>&quot;exposure&quot;</code></td></tr>
+<tr><td><code>timestampUs</code></td><td>integer</td><td>YES</td><td>Unix epoch microseconds UTC</td></tr>
+<tr><td><code>location</code></td><td>object</td><td>YES</td><td><code>{ lat, lon, geohash? }</code> — lat/lon are coarsened per the user&#x27;s privacy setting (§9.1)</td></tr>
+<tr><td><code>agents</code></td><td>array</td><td>YES</td><td>At least one <code>{ agentId, value, unit }</code> entry</td></tr>
+<tr><td><code>source</code></td><td>enum</td><td>YES</td><td><code>&quot;open-meteo&quot;</code> \</td><td><code>&quot;bxp-node&quot;</code> \</td><td><code>&quot;sensor&quot;</code> \</td><td><code>&quot;manual&quot;</code></td></tr>
+<tr><td><code>measurementType</code></td><td>enum</td><td>YES</td><td><code>&quot;measured&quot;</code> \</td><td><code>&quot;modelled&quot;</code> \</td><td><code>&quot;manual&quot;</code></td></tr>
+<tr><td><code>locationPrecision</code></td><td>enum</td><td>YES</td><td><code>&quot;none&quot;</code> \</td><td><code>&quot;city&quot;</code> \</td><td><code>&quot;area&quot;</code> \</td><td><code>&quot;exact&quot;</code></td></tr>
+<tr><td><code>qualityNotes</code></td><td>array[string]</td><td>NO</td><td>Human-readable data-quality annotations</td></tr>
+<tr><td><code>previousHash</code></td><td>string</td><td>NO</td><td><code>sha256:</code>-prefixed hash of the prior entry; <code>null</code> for genesis</td></tr>
+<tr><td><code>entryHash</code></td><td>string</td><td>YES</td><td><code>sha256:</code>-prefixed hash of this entry (excluding <code>entryHash</code> itself)</td></tr>
+</tbody></table></div>
+<p>Example entry:</p>
+<pre><code>
+{
+  &quot;recordType&quot;: &quot;exposure&quot;,
+  &quot;timestampUs&quot;: 1710000000000000,
+  &quot;location&quot;: { &quot;lat&quot;: 5.6037, &quot;lon&quot;: -0.1870, &quot;geohash&quot;: &quot;s1v0gx4&quot; },
+  &quot;agents&quot;: [
+    { &quot;agentId&quot;: &quot;PM2_5&quot;, &quot;value&quot;: 47.2, &quot;unit&quot;: &quot;ug/m3&quot; },
+    { &quot;agentId&quot;: &quot;NO2&quot;,   &quot;value&quot;: 18.3, &quot;unit&quot;: &quot;ug/m3&quot; }
+  ],
+  &quot;source&quot;: &quot;open-meteo&quot;,
+  &quot;measurementType&quot;: &quot;modelled&quot;,
+  &quot;locationPrecision&quot;: &quot;area&quot;,
+  &quot;qualityNotes&quot;: [&quot;WHO 24h PM2.5 guideline (15 µg/m³) exceeded&quot;],
+  &quot;previousHash&quot;: &quot;sha256:a1b2c3d4...&quot;,
+  &quot;entryHash&quot;: &quot;sha256:e5f6g7h8...&quot;
+}
+</code></pre>
+<p>#### 10.5.2 Hash Chain</p>
+<p>Entries form an append-only chain on the user&#x27;s device:</p>
+<ul>
+<li><code>entryHash = SHA-256(canonicalJSON(entry without the entryHash field))</code></li>
+<li><code>previousHash</code> = <code>entryHash</code> of the immediately preceding entry; <code>null</code> for the genesis entry</li>
+<li>The chain is verified client-side: recompute each <code>entryHash</code> and confirm <code>previousHash</code> links match</li>
+</ul>
+<p>This makes the ledger tamper-evident without any blockchain, tokens, or network. The user&#x27;s single <code>.bxp.json</code> file is the complete record.</p>
+<p>#### 10.5.3 Privacy Floor</p>
+<p>Location is coarsened before storage, never after:</p>
+<div class="tblwrap"><table><thead><tr>
+<th>Setting</th>
+<th>Coarsening</th>
+<th>Approximate resolution</th>
+</tr></thead><tbody>
+<tr><td><code>none</code></td><td>Location not stored</td><td>—</td></tr>
+<tr><td><code>city</code></td><td>Round to 1 decimal (~10 km)</td><td>City</td></tr>
+<tr><td><code>area</code></td><td>Round to 2 decimals (~1 km)</td><td>Neighborhood</td></tr>
+<tr><td><code>exact</code></td><td>Full precision retained</td><td>Exact point</td></tr>
+</tbody></table></div>
+<p>The privacy setting is user-controlled and can be changed at any time. Changing it does not retroactively coarsen already-stored entries — users should re-export if they want tighter privacy on existing data.</p>
+<p>#### 10.5.4 Not a Medical Device</p>
+<p>Personal exposure records are informational only. WHO thresholds (PM2.5 ≤15, PM10 ≤45, NO2 ≤25 µg/m³) are reference bands, not health advice. BXP-HRI is experimental and must not be used for medical decisions (§13). The ledger does not diagnose, treat, or prevent any condition.</p>
+<p>#### 10.5.5 Portability</p>
+<p>The ledger is a single <code>.bxp.json</code> file. A user can export it, move it to another device or app, and re-import it. Hash chain validation on import confirms the file was not altered in transit. Any BXP-compliant application can read the ledger.</p>
+<p>---</p>
 <h2 id="11-implementation-guide">11. Implementation Guide</h2>
 <h3 id="11-1-implementing-a-bxp-data-source">11.1 Implementing a BXP Data Source</h3>
 <p>Any application, device, or system that produces BXP-formatted</p>

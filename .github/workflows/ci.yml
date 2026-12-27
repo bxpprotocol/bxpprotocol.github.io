@@ -35,6 +35,8 @@ for f in html_files:
             continue
         # Strip fragment/query
         path = link.split('#')[0].split('?')[0]
+        # A leading slash means the site root, not the runner's filesystem root.
+        path = path.lstrip('/') or 'index.html'
         if not Path(path).exists():
             errors.append(f'{f}: broken link to {path}')
 

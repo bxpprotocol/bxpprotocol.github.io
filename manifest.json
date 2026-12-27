@@ -10,19 +10,17 @@
   "scope": "/",
   "icons": [
     {
-      "src": "assets/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "assets/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
-  "categories": ["developer", "science", "health", "environment"],
+  "categories": [
+    "developer",
+    "science",
+    "health",
+    "environment"
+  ],
   "screenshots": [],
   "shortcuts": [
     {
@@ -30,34 +28,45 @@
       "short_name": "Validate",
       "description": "Validate BXP JSON files and calculate HRI",
       "url": "/validator.html",
-      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "API Docs",
-      "short_name": "API",
-      "description": "Interactive Swagger/OpenAPI documentation",
-      "url": "/docs",
-      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     },
     {
       "name": "Exposure Passport",
       "short_name": "Exposure",
       "description": "Personal environmental exposure ledger — air quality, breathwork, reports, notifications",
       "url": "/exposure.html",
-      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     },
     {
       "name": "GitHub",
       "short_name": "GitHub",
       "description": "View source code and contribute",
       "url": "https://github.com/bxpprotocol/bxp-spec",
-      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ],
   "related_applications": [
     {
       "platform": "web",
-      "url": "https://bxpprotocol.github.io/bxp-spec/"
+      "url": "https://bxpprotocol.github.io/"
     }
   ],
   "prefer_related_applications": false
