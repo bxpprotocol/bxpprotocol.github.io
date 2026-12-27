@@ -646,16 +646,16 @@ BXPClient(<span class="s">"http://localhost:5000"</span>).submit(latitude=<span 
       </div>
 
       <div class="tab-panel" data-panel="ts">
-<pre><span class="c">// npm install @bxp/sdk</span>
-<span class="k">import</span> { writeBxp, readBxp, calculateRisk } <span class="k">from</span> <span class="s">'@bxp/sdk'</span>;
+<pre><span class="c">// not on npm yet: build it in bxp-spec/sdk/typescript (npm install &amp;&amp; npm run build)</span>
+<span class="k">import</span> { writeBxp, calculateRisk, encodeBxpBinary, decodeBxpBinary } <span class="k">from</span> <span class="s">'./dist/bxp-sdk.js'</span>;
 
 <span class="k">const</span> risk = calculateRisk({ pm25: <span class="n">67.0</span>, no2: <span class="n">31.0</span>, duration: <span class="s">'24h'</span>, population: <span class="s">'sensitive'</span> });
-<span class="f">console.log</span>(risk.score, risk.level);   <span class="c">// 89.6 'VERY_HIGH'</span>
+<span class="f">console.log</span>(risk.score, risk.level);   <span class="c">// 97.5 'HAZARDOUS'</span>
 
-<span class="k">const</span> buf = encodeBxpBinary(record, { compress: <span class="k">true</span> });
-<span class="f">console.log</span>(buf.length);                <span class="c">// 32-byte header + gzipped payload</span>
-<span class="k">const</span> back = decodeBxpBinary(buf, { verify: <span class="k">true</span> });
-<span class="f">console.log</span>(back.crc32Valid);            <span class="c">// true</span></pre>
+<span class="k">const</span> record = <span class="k">await</span> writeBxp({ latitude: <span class="n">5.6037</span>, longitude: <span class="n">-0.1870</span>, pm25: <span class="n">47.2</span> });
+<span class="k">const</span> buf = <span class="k">await</span> encodeBxpBinary(record, { compress: <span class="k">true</span> });
+<span class="k">const</span> back = <span class="k">await</span> decodeBxpBinary(buf, { verify: <span class="k">true</span> });
+<span class="f">console.log</span>(back.payloadChecksumOk);            <span class="c">// true</span></pre>
       </div>
 
       <div class="tab-panel" data-panel="curl">

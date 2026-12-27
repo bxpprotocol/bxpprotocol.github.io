@@ -993,15 +993,33 @@
         "summary": "Announce Node",
         "description": "Register a peer node so it appears in GET /nodes. This is a directory\nentry only - this server never fetches the announced URL - and a node_id\ncannot be re-pointed at a different baseUrl (see database.upsert_node).",
         "operationId": "announce_node_bxp_v2_nodes_announce_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/NodeAnnounceRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -1028,7 +1046,7 @@
     "/bxp/v2/sync": {
       "get": {
         "summary": "Sync Pull",
-        "description": "Federation pull (SPEC.md 7 Stage 7, 8.2.2). Returns every change after the\nopaque cursor `since` (default 0 = from the beginning), oldest first, plus\n`nextCursor` to resume from. Deleted readings arrive as tombstones\n({\"readingId\", \"deleted\": true, \"deletionProof\"}) that a replica must apply.\n\nThe cursor is the node's ingest sequence, not an observation timestamp, so\nlate-arriving readings are never skipped and a bogus far-future timestamp\ncannot stall replication. Each reading carries its originating `nodeId`.\nGated by BXP_NODE_SYNC_TOKEN when set; trust, dedup across multiple peers\nand conflict resolution are deferred (SPEC.md 7 Stage 7).",
+        "description": "Federation pull (SPEC.md 7 Stage 7, 8.2.2). Returns every change after the\nopaque cursor `since` (default 0 = from the beginning), oldest first, plus\n`nextCursor` to resume from. Deleted readings arrive as tombstones\n({\"readingId\", \"deleted\": true, \"deletionProof\"}) that a replica must apply.\n\nThe cursor is the node's ingest sequence, not an observation timestamp, so\nlate-arriving readings are never skipped and a bogus far-future timestamp\ncannot stall replication. Each reading carries its originating `nodeId`.\nNeeds BXP_NODE_SYNC_TOKEN (or BXP_OPEN_FEDERATION=true); trust, dedup across multiple peers\nand conflict resolution are deferred (SPEC.md 7 Stage 7).",
         "operationId": "sync_pull_bxp_v2_sync_get",
         "parameters": [
           {

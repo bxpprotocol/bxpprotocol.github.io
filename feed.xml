@@ -5,9 +5,29 @@
   <id>https://bxpprotocol.github.io/feed.xml</id>
   <link rel="self" href="https://bxpprotocol.github.io/feed.xml"/>
   <link rel="alternate" href="https://bxpprotocol.github.io/"/>
-  <updated>2026-10-03T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <author><name>BXP Protocol contributors</name></author>
   <rights>Apache-2.0</rights>
+  <entry>
+    <title>v2.2.0 — 2026-12-27</title>
+    <id>https://github.com/bxpprotocol/bxp-spec/releases/tag/v2.2.0</id>
+    <link rel="alternate" href="https://github.com/bxpprotocol/bxp-spec/releases/tag/v2.2.0"/>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Older TypeScript `payloadHash` values will not verify; they never protected the data.</summary>
+    <content type="text">Security and privacy
+- TypeScript payloadHash ignored all nested fields, so changed values still verified. Fixed.
+- Aggregates count distinct sources for k-anonymity; anonymous rows count as one.
+- Authenticated device locations are stored at geohash precision 5 by default (BXP_DEVICE_PRECISION).
+- /sync and /nodes/announce are closed unless BXP_NODE_SYNC_TOKEN or BXP_OPEN_FEDERATION=true is set.
+
+Fixed
+- paho-mqtt is listed in integrations/requirements.txt; CI builds and starts the Docker image.
+- Bots that hold a write token no longer run on pushes or pull requests.
+
+Changed
+- All hashes use RFC 8785 canonical JSON (SPEC 5.5.1a). Python still verifies its older hashes.
+  Older TypeScript payloadHash values will not verify; they never protected the data.</content>
+  </entry>
   <entry>
     <title>v2.1.0 — 2026-10-03</title>
     <id>https://github.com/bxpprotocol/bxp-spec/releases/tag/v2.1.0</id>
@@ -85,7 +105,7 @@ Security
     <title>v2.0.0 — March 2026</title>
     <id>https://github.com/bxpprotocol/bxp-spec/releases/tag/v2.0.0</id>
     <link rel="alternate" href="https://github.com/bxpprotocol/bxp-spec/releases/tag/v2.0.0"/>
-    <updated>2026-10-03T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>This release represents the complete BXP specification — a full</summary>
     <content type="text">The Official Standard
 
@@ -181,7 +201,7 @@ Governance
     <title>v1.0.0 — February 15, 2026 — FROZEN</title>
     <id>https://github.com/bxpprotocol/bxp-spec/releases/tag/v1.0.0</id>
     <link rel="alternate" href="https://github.com/bxpprotocol/bxp-spec/releases/tag/v1.0.0"/>
-    <updated>2026-10-03T00:00:00Z</updated>
+    <updated>2026-12-27T00:00:00Z</updated>
     <summary>This is where BXP began. Conceived, designed, and implemented</summary>
     <content type="text">The Origin
 

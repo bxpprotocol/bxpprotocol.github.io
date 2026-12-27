@@ -656,12 +656,21 @@ paths:
 
         cannot be re-pointed at a different baseUrl (see database.upsert_node).'
       operationId: announce_node_bxp_v2_nodes_announce_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Authorization
       requestBody:
+        required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/NodeAnnounceRequest'
-        required: true
       responses:
         '200':
           description: Successful Response
@@ -692,7 +701,7 @@ paths:
 
         cannot stall replication. Each reading carries its originating `nodeId`.
 
-        Gated by BXP_NODE_SYNC_TOKEN when set; trust, dedup across multiple peers
+        Needs BXP_NODE_SYNC_TOKEN (or BXP_OPEN_FEDERATION=true); trust, dedup across multiple peers
 
         and conflict resolution are deferred (SPEC.md 7 Stage 7).'
       operationId: sync_pull_bxp_v2_sync_get
