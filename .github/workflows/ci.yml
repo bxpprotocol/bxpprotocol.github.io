@@ -11,67 +11,33 @@ permissions:
   contents: read
 
 jobs:
-  validate-html:
-    name: Validate HTML files
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Check for broken internal links
+      - name: Check links, JSON and required files
         run: |
-          python -c "
-import re, sys
-from pathlib import Path
+          python - <<'EOF'
+          import json, re, sys
+          from pathlib import Path
 
-errors = []
-html_files = list(Path('.').glob('*.html'))
-for f in html_files:
-    content = f.read_text(encoding='utf-8')
-    # Find href/src links to local files
-    links = re.findall(r'(?:href|src)=[\"\\\']([^\"\\\']+)[\"\\\']', content)
-    for link in links:
-        if link.startswith(('http://', 'https://', '#', 'mailto:')):
-            continue
-        # Strip fragment/query
-        path = link.split('#')[0].split('?')[0]
-        # A leading slash means the site root, not the runner's filesystem root.
-        path = path.lstrip('/') or 'index.html'
-        if not Path(path).exists():
-            errors.append(f'{f}: broken link to {path}')
-
-if errors:
-    for e in errors:
-        print(e)
-    sys.exit(1)
-print(f'Checked {len(html_files)} HTML files — no broken internal links')
-          "
-
-      - name: Validate JSON files
-        run: |
-          python -c "
-import json
-from pathlib import Path
-
-errors = []
-for f in Path('.').glob('*.json'):
-    try:
-        json.loads(f.read_text(encoding='utf-8'))
-    except json.JSONDecodeError as e:
-        errors.append(f'{f}: {e}')
-
-if errors:
-    for e in errors:
-        print(e)
-    raise SystemExit(1)
-print('All JSON files valid')
-          "
-
-      - name: Check required files exist
-        run: |
-          test -f index.html
-          test -f validator.html
-          test -f .nojekyll
-          test -f robots.txt
-          test -f sitemap.xml
-          echo "All required files present"
+          errors = []
+          for name in ["index.html", "validator.html", ".nojekyll", "robots.txt", "sitemap.xml"]:
+              if not Path(name).exists():
+                  errors.append(f"missing required file: {name}")
+          for page in Path(".").glob("*.html"):
+              for link in re.findall(r'(?:href|src)="([^"]+)"', page.read_text(encoding="utf-8")):
+                  if link.startswith(("http:", "https:", "#", "mailto:", "data:")):
+                      continue
+                  target = link.split("#")[0].split("?")[0].lstrip("/") or "index.html"
+                  if not Path(target).exists():
+                      errors.append(f"{page}: broken link to {link}")
+          for path in Path(".").glob("*.json"):
+              try:
+                  json.loads(path.read_text(encoding="utf-8"))
+              except json.JSONDecodeError as error:
+                  errors.append(f"{path}: {error}")
+          print("\n".join(errors) or "Site checks passed")
+          sys.exit(1 if errors else 0)
+          EOF
