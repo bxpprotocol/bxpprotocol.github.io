@@ -37,19 +37,6 @@
       ]
     },
     {
-      "name": "Exposure Passport",
-      "short_name": "Exposure",
-      "description": "Personal environmental exposure ledger — air quality, breathwork, reports, notifications",
-      "url": "/exposure.html",
-      "icons": [
-        {
-          "src": "icon.svg",
-          "sizes": "any",
-          "type": "image/svg+xml"
-        }
-      ]
-    },
-    {
       "name": "GitHub",
       "short_name": "GitHub",
       "description": "View source code and contribute",

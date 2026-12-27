@@ -110,20 +110,6 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Breathe",
-  "applicationCategory": "HealthApplication",
-  "operatingSystem": "Any (runs in-browser)",
-  "url": "https://bxpprotocol.github.io/breathe.html",
-  "description": "Reference consumer application built on BXP. Shows current particulate exposure for a location, tracks readings over time in browser storage, and can read live measurements from a self-hosted BXP node.",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "isPartOf": { "@id": "https://bxpprotocol.github.io/#project" }
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
   "@type": "FAQPage",
   "@id": "https://bxpprotocol.github.io/#faq",
   "mainEntity": [
@@ -426,9 +412,6 @@ footer{border-top:1px solid var(--line);background:var(--bg-sub);padding:52px 0 
       <a href="data.html" class="hide">Data</a>
       <a href="convert.md" class="hide">Convert</a>
       <a href="validator.html">Validator</a>
-      <a href="breathe.html">Breathe</a>
-      <a href="exposure.html">Exposure Passport</a>
-      <a href="breather.html">Breather</a>
       <a href="api.html" class="hide">Docs</a>
       <a class="btn btn-primary nav-cta" href="#start">Get started</a>
     </div>
@@ -836,9 +819,6 @@ cd bxp-spec/sdk/typescript && npm install && npm run build</code></pre>
       <a class="eco" href="validator.html">
         <div class="eco-ic">▤</div><h4>Browser validator</h4><p>Client-side validation and HRI calculation. Paste a record, get a verdict. Nothing leaves your machine.</p><span class="eco-tag">static html</span>
       </a>
-      <a class="eco" href="breathe.html">
-        <div class="eco-ic">◍</div><h4>Breathe</h4><p>Reference consumer app — map your exposure over time from any BXP-compliant node.</p><span class="eco-tag">static html</span>
-      </a>
       <a class="eco" href="spec.html">
         <div class="eco-ic">§</div><h4>Specification</h4><p>The full v2.0 document rendered for the web — file format, agents, pipeline, API, privacy, conformance.</p><span class="eco-tag">reference</span>
       </a>
@@ -928,7 +908,6 @@ cd bxp-spec/sdk/typescript && npm install && npm run build</code></pre>
         <a href="https://github.com/bxpprotocol/bxp-spec/tree/main/sdk/typescript">TypeScript SDK</a>
         <a href="https://github.com/bxpprotocol/bxp-spec/tree/main/cli">CLI</a>
         <a href="validator.html">Validator</a>
-        <a href="breathe.html">Breathe app</a>
         <a href="spec.html">Specification</a>
         <a href="data.html">Sample dataset</a>
         <a href="convert.md">Convert your data</a>

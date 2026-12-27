@@ -9,7 +9,7 @@ Do not open public issues for security problems.
 ## Scope
 
 **In scope:**
-- Website HTML/JS (`index.html`, `validator.html`, `breathe.html`, etc.)
+- Website HTML/JS (`index.html`, `validator.html`, etc.)
 - Public assets (`manifest.json`, `feed.xml`, `sitemap.xml`, `robots.txt`)
 - Documentation markdown files
 

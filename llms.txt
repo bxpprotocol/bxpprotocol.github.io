@@ -43,13 +43,6 @@ labelled experimental in the specification, the SDKs, and the user interfaces.
   browser, checks integrity and geohash precision, and computes the experimental
   HRI. Nothing is uploaded.
   https://bxpprotocol.github.io/validator.html
-- **Exposure Passport** — unified personal exposure app. Tracks air quality
-  against WHO thresholds (PM2.5 ≤15 µg/m³ 24h), includes a breathwork pacer with
-  air-quality gating, generates daily/monthly exposure reports, sends
-  high-exposure notifications, and logs everything to a proof-carrying .bxp.json
-  ledger with SHA-256 hash chain. Export the .bxp.json file to share with your
-  doctor — nothing is uploaded, no account required.
-  https://bxpprotocol.github.io/exposure.html
 
 ## SDKs
 
