@@ -32,120 +32,9 @@
 </script>
 <meta name="color-scheme" content="dark">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/shared.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#0a0c0a;
-  --surface:#131613;
-  --surface2:#1a1e1a;
-  --border:#2a2f2a;
-  --text:#f2f5f2;
-  --muted:#8a948a;
-  --muted2:#5f6a5f;
-  --good:#4ade80;
-  --bad:#f87171;
-  --warn:#fbbf24;
-  --info:#60a5fa;
-  --radius:14px;
-}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
-  padding:1rem;
-  -webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:1080px;margin:0 auto}
-
-/* Header */
-header{
-  display:flex;flex-wrap:wrap;gap:1rem;
-  align-items:center;justify-content:space-between;
-  padding:.75rem 0 1.5rem;
-  border-bottom:1px solid var(--border);
-  margin-bottom:1.5rem;
-}
-.brand{font-size:1.15rem;font-weight:600;letter-spacing:-.02em}
-.brand span{color:var(--muted2);font-weight:400}
-.badges{display:flex;gap:.5rem;flex-wrap:wrap}
-.badge{
-  font:500 .72rem/1 system-ui,sans-serif;
-  padding:.4rem .65rem;border-radius:999px;
-  background:var(--surface);border:1px solid var(--border);
-  color:var(--muted);
-  white-space:nowrap;
-}
-
-/* Cards */
-.card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:1.25rem;
-  margin-bottom:1rem;
-}
-.card h2{
-  font:600 .72rem/1 system-ui,sans-serif;
-  letter-spacing:.1em;text-transform:uppercase;
-  color:var(--muted2);
-  margin-bottom:.9rem;
-}
-
-/* Stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-bottom:1rem}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem}
-.stat dt{font:500 .72rem/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2)}
-.stat dd{font-size:2.25rem;font-weight:600;line-height:1.1;margin-top:.5rem;font-variant-numeric:tabular-nums}
-.stat .note{font-size:.75rem;color:var(--muted2);margin-top:.25rem}
-.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
-
-/* Map */
 #map{height:380px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)}
-
-/* Rows */
-.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.875rem}
-.row:last-child{border-bottom:0}
-.row .k{color:var(--muted)}
-.row .v{font-variant-numeric:tabular-nums;text-align:right}
-
-/* Buttons */
-.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.25rem 0}
-button,.btn{
-  font:500 .8rem/1 system-ui,sans-serif;
-  min-height:44px;padding:.6rem 1rem;
-  background:transparent;border:1px solid var(--border);border-radius:9px;
-  color:var(--text);cursor:pointer;
-  transition:border-color .15s,background .15s;
-}
-button:hover,.btn:hover{border-color:var(--muted);background:var(--surface)}
-button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--good);outline-offset:2px}
-button.danger{border-color:rgba(248,113,113,.4);color:var(--bad)}
-button.primary{background:var(--good);border-color:var(--good);color:#06210f;font-weight:600}
-button.primary:hover{background:#3ec972;border-color:#3ec972}
-
-/* Dialog */
-dialog{
-  background:var(--surface);color:var(--text);
-  border:1px solid var(--border);border-radius:var(--radius);
-  max-width:440px;width:calc(100% - 2rem);padding:0;
-}
-dialog::backdrop{background:rgba(0,0,0,.7)}
-.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--border)}
-.dlg-head h2{font-size:1rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text);margin:0}
-.dlg-body{padding:1.25rem;display:flex;flex-direction:column;gap:1rem}
-.dlg-foot{padding:1rem 1.25rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.5rem}
-label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.4rem}
-select,input[type=file]{
-  width:100%;padding:.6rem;background:var(--bg);color:var(--text);
-  border:1px solid var(--border);border-radius:8px;font:inherit;font-size:.85rem;
-}
-.hint{font-size:.75rem;color:var(--muted2);margin-top:.4rem;line-height:1.5}
-
-footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.5rem 0;font-size:.8rem;color:var(--muted2)}
-footer a{color:var(--muted)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:520px){.stat dd{font-size:1.9rem}}
 </style>
 </head>
 <body>
@@ -215,6 +104,7 @@ footer a{color:var(--muted)}
   <a href="https://github.com/bxpprotocol/bxp-spec" target="_blank" rel="noopener">BXP</a> standard.
   Your readings stay in this browser. Breathe does not define BXP.</p>
 </footer>
+
 </div>
 
 <dialog id="privacyDlg" aria-labelledby="privacyTitle">
@@ -270,278 +160,82 @@ footer a{color:var(--muted)}
 </dialog>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/shared.js"></script>
 <script>
 "use strict";
 
-// ── Config ────────────────────────────────────────────────
+// ── Config (breathe.html) ───────────────────────────────
 const CONFIG = {
   db: "breathe",
   store: "readings",
-  intervalMs: 15 * 60 * 1000,   // sample every 15 min while the tab is open
-  whoPm25: 15,                   // µg/m³, WHO 2021 24h guideline
+  intervalMs: 15 * 60 * 1000,
+  whoPm25: 15,
   whoPm10: 45,
-  whoNo2: 25
+  whoNo2: 25,
 };
-
-// Public read-only sources. No API keys, no accounts, no CORS proxy.
-const SOURCES = [
-  { id: "openmeteo", name: "Open-Meteo", kind: "modelled + station blend", modelled: true },
-  { id: "bxpnode",   name: "Local BXP node", kind: "measured (your own node)", modelled: false }
-];
-
-// A BXP node you run yourself, e.g. `cd reference-server && python server.py`
-// Read lazily so changing it in the Privacy dialog takes effect immediately.
-function bxpNode() {
-  return (localStorage.getItem("breathe.node") || "").replace(/\/+$/, "") || "http://localhost:5000";
-}
 
 const state = { loc: null, map: null, last: null, status: "" };
 
-// ── Storage ───────────────────────────────────────────────
-const store = {
-  db: null,
-  open() {
-    return new Promise((res, rej) => {
-      const r = indexedDB.open(CONFIG.db, 1);
-      r.onupgradeneeded = e => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(CONFIG.store)) {
-          const s = db.createObjectStore(CONFIG.store, { keyPath: "id" });
-          s.createIndex("ts", "ts");
-        }
-      };
-      r.onsuccess = () => { store.db = r.result; res(); };
-      r.onerror = () => rej(r.error);
-    });
-  },
-  put(rec) {
-    return new Promise((res, rej) => {
-      const t = store.db.transaction(CONFIG.store, "readwrite");
-      t.objectStore(CONFIG.store).put(rec);
-      t.oncomplete = res; t.onerror = () => rej(t.error);
-    });
-  },
-  recent(limit = 500) {
-    return new Promise((res, rej) => {
-      const out = [];
-      const t = store.db.transaction(CONFIG.store, "readonly");
-      const cur = t.objectStore(CONFIG.store).index("ts").openCursor(null, "prev");
-      cur.onsuccess = e => {
-        const c = e.target.result;
-        if (c && out.length < limit) { out.push(c.value); c.continue(); }
-        else res(out);
-      };
-      cur.onerror = () => rej(cur.error);
-    });
-  },
-  async count() { return (await store.recent(100000)).length; },
-  delete(id) {
-    return new Promise((res, rej) => {
-      const t = store.db.transaction(CONFIG.store, "readwrite");
-      t.objectStore(CONFIG.store).delete(id);
-      t.oncomplete = res; t.onerror = () => rej(t.error);
-    });
-  },
-  async clear() {
-    return new Promise((res, rej) => {
-      const t = store.db.transaction(CONFIG.store, "readwrite");
-      t.objectStore(CONFIG.store).clear();
-      t.oncomplete = res; t.onerror = () => rej(t.error);
-    });
-  }
-};
-
-// ── Location ──────────────────────────────────────────────
-// Precision index matches the Privacy dialog's option order:
-// 0 = none, 1 = city, 2 = area (~1 km), 3 = exact.
-const PRECISION = [
-  { decimals: null, label: "location not stored" },
-  { decimals: 1,    label: "city (~10 km)"  },
-  { decimals: 2,    label: "area (~1 km)"   },
-  { decimals: 6,    label: "exact"          }
-];
-
-function precIndex() {
-  const p = parseInt(localStorage.getItem("breathe.precision") ?? "2", 10);
-  return Number.isInteger(p) && p >= 0 && p <= 3 ? p : 2;
-}
-
-function coords() {
-  return PRECISION[precIndex()].decimals;
-}
-
-function location_() {
-  return new Promise(res => {
-    if (!navigator.geolocation) return res(null);
-    navigator.geolocation.getCurrentPosition(
-      p => res({ lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy }),
-      () => res(null),
-      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
-    );
-  });
-}
-
-// Round coordinates to the precision the user chose. This is the
-// only place location is coarsened before anything is stored.
-function applyPrivacy(lat, lon) {
-  const { decimals, label } = PRECISION[precIndex()];
-  if (decimals === null) return { lat: null, lon: null, label };
-  return { lat: +lat.toFixed(decimals), lon: +lon.toFixed(decimals), label };
-}
-
-// ── Fetch air quality ─────────────────────────────────────
-// Two independent sources, both keyless and CORS-readable from
-// the browser. No third-party proxy is involved: the previous
-// corsproxy.io hop was unreliable and the OpenAQ v2 endpoint it
-// called has been sunset.
-
-// 1. Open-Meteo Air Quality — CORS-enabled, no key required.
-async function fetchOpenMeteo(lat, lon) {
-  const url = "https://air-quality-api.open-meteo.com/v1/air-quality"
-    + `?latitude=${lat}&longitude=${lon}`
-    + "&current=pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone"
-    + "&timezone=UTC";
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("Open-Meteo HTTP " + res.status);
-  const d = await res.json();
-  const c = d.current || {};
-  const out = [];
-  const push = (param, value, unit) => {
-    if (value == null || Number.isNaN(value)) return;
-    out.push({ param, value, unit, source: "Open-Meteo", modelled: true, station: "regional model" });
-  };
-  push("pm25", c.pm2_5, "µg/m³");
-  push("pm10", c.pm10, "µg/m³");
-  push("no2",  c.nitrogen_dioxide, "µg/m³");
-  push("o3",   c.ozone, "µg/m³");
-  push("so2",  c.sulphur_dioxide, "µg/m³");
-  push("co",   c.carbon_monoxide, "µg/m³");
-  return out;
-}
-
-// 2. A BXP node running on localhost — real measurements, real BXP records.
-async function fetchBXPNode(lat, lon) {
-  const base = bxpNode();
-  const url = `${base}/bxp/v2/nearby?lat=${lat}&lon=${lon}&radiusKm=25&limit=5`;
-  const res = await fetch(url, { headers: { Accept: "application/json" } });
-  if (!res.ok) throw new Error("BXP node HTTP " + res.status);
-  const d = await res.json();
-  const list = d.readings || d.data || [];
-  const out = [];
-  for (const r of list) {
-    for (const a of (r.agents || [])) {
-      if (a.value == null) continue;
-      // BXP agent IDs are PM2_5 / PM10 / NO2 … ; normalise to the
-      // short names the rest of the app keys on.
-      const id = String(a.agentId || "").toLowerCase();
-      const param = id === "pm2_5" ? "pm25" : id === "pm2_5 " ? "pm25" : id;
-      out.push({
-        param,
-        value: a.value,
-        unit: a.unit || "µg/m³",
-        source: "Local BXP node",
-        modelled: false,
-        station: r.source || "bxp"
-      });
-    }
-  }
-  return out;
-}
-
-async function fetchAll(lat, lon) {
-  const results = await Promise.allSettled([fetchOpenMeteo(lat, lon), fetchBXPNode(lat, lon)]);
-  const vals = [], errors = [];
-  results.forEach((r, i) => {
-    if (r.status === "fulfilled") {
-      vals.push(...r.value);
-      if (!r.value.length) errors.push(SOURCES[i].name + " (no data)");
-    } else {
-      errors.push(SOURCES[i].name);
-    }
-  });
-  if (!vals.length) {
-    return { vals, errors: errors.length ? errors : ["no source returned data"] };
-  }
-  return { vals, errors };
-}
-
-// ── Score ─────────────────────────────────────────────────
-// Deliberately simple and explainable. Not a health assessment.
-function score(pm25) {
-  if (pm25 == null) return null;
-  if (pm25 <= 15) return { value: Math.round(pm25 / 15 * 25), label: "Good", cls: "good" };
-  if (pm25 <= 35) return { value: 25 + Math.round((pm25 - 15) / 20 * 25), label: "Moderate", cls: "warn" };
-  if (pm25 <= 55) return { value: 50 + Math.round((pm25 - 35) / 20 * 25), label: "Poor", cls: "warn" };
-  return { value: Math.min(100, 75 + Math.round((pm25 - 55) / 45 * 25)), label: "Very poor", cls: "bad" };
-}
-
-// ── Render ────────────────────────────────────────────────
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
-const ago = ts => {
-  const m = Math.round((Date.now() - ts) / 60000);
-  if (m < 1) return "just now";
-  if (m < 60) return m + " min ago";
-  const h = Math.round(m / 60);
-  return h < 24 ? h + "h ago" : Math.round(h / 24) + "d ago";
-};
-
+// ── Render ──────────────────────────────────────────────
 async function render() {
-  const all = await store.recent();
+  const all = await BXPShared.store.recent();
 
-  $("count").textContent = all.length;
+  BXPShared.$("count").textContent = all.length;
 
   const latest = all[0];
   if (latest) {
     state.last = latest;
     const pm25 = latest.agents.find(a => a.param === "pm25");
-    const s = score(pm25?.value);
-    $("nowScore").textContent = s ? s.value : "—";
-    $("nowScore").className = s ? s.cls : "";
-    $("nowNote").textContent = s ? s.label : "no PM2.5 reading";
-    $("nowPm25").textContent = pm25 ? pm25.value.toFixed(1) : "—";
-    $("nowPm25").className = pm25 && pm25.value > CONFIG.whoPm25 ? "bad" : "good";
-    $("freshBadge").textContent = "Updated: " + ago(latest.ts);
+    const s = BXPShared.score(pm25?.value, CONFIG.whoPm25);
+    BXPShared.$("nowScore").textContent = s ? s.value : "—";
+    BXPShared.$("nowScore").className = s ? s.cls : "";
+    BXPShared.$("nowNote").textContent = s ? s.label : "no PM2.5 reading";
+    BXPShared.$("nowPm25").textContent = pm25 ? pm25.value.toFixed(1) : "—";
+    BXPShared.$("nowPm25").className = pm25 && pm25.value > CONFIG.whoPm25 ? "bad" : "good";
+    BXPShared.$("freshBadge").textContent = "Updated: " + BXPShared.ago(latest.ts);
 
     const over = all.slice(0, 24).filter(r => {
       const v = r.agents.find(a => a.param === "pm25")?.value;
       return v != null && v > CONFIG.whoPm25;
     }).length;
-    $("debt").textContent = over;
-    $("debt").className = over > 8 ? "bad" : over > 2 ? "warn" : "good";
-    $("debtNote").textContent = `of last ${Math.min(24, all.length)} readings`;
+    BXPShared.$("debt").textContent = over;
+    BXPShared.$("debt").className = over > 8 ? "bad" : over > 2 ? "warn" : "good";
+    BXPShared.$("debtNote").textContent = `of last ${Math.min(24, all.length)} readings`;
 
-    $("pollutants").innerHTML = latest.agents.length
+    BXPShared.$("pollutants").innerHTML = latest.agents.length
       ? latest.agents.map(a => `<div class="row">
-          <span class="k">${esc(a.param.toUpperCase())}${a.modelled ? " · modelled" : ""}</span>
-          <span class="v">${esc(a.value)} ${esc(a.unit)}</span>
+          <span class="k">${BXPShared.esc(a.param.toUpperCase())}${a.modelled ? " · modelled" : ""}</span>
+          <span class="v">${BXPShared.esc(a.value)} ${BXPShared.esc(a.unit)}</span>
         </div>`).join("")
       : `<div class="row"><span class="k">No pollutant data</span></div>`;
 
-    $("sources").innerHTML = latest.sources.length
+    BXPShared.$("sources").innerHTML = latest.sources.length
       ? latest.sources.map(s2 => `<div class="row">
-          <span class="k">${esc(s2.name)} <span style="color:var(--muted2)">· ${esc(s2.kind)}</span></span>
+          <span class="k">${BXPShared.esc(s2.name)} <span style="color:var(--muted2)">· ${BXPShared.esc(s2.kind)}</span></span>
           <span class="v" style="color:var(--muted2);font-size:.8rem">${s2.modelled ? "modelled" : "measured"}</span>
         </div>`).join("")
       : `<div class="row"><span class="k">No sources responded</span></div>`;
-    $("srcBadge").textContent = "Sources: " + (latest.sources.length || "none");
+    BXPShared.$("srcBadge").textContent = "Sources: " + (latest.sources.length || "none");
 
-    $("recent").innerHTML = all.slice(0, 8).map(r => {
+    BXPShared.$("recent").innerHTML = all.slice(0, 8).map(r => {
       const v = r.agents.find(a => a.param === "pm25")?.value;
       return `<div class="row">
-        <span class="k">${esc(new Date(r.ts).toLocaleString())}</span>
+        <span class="k">${BXPShared.esc(new Date(r.ts).toLocaleString())}</span>
         <span class="v">${v != null ? v.toFixed(1) + " µg/m³" : "—"}</span>
       </div>`;
     }).join("");
+  } else {
+    BXPShared.$("nowScore").textContent = "—";
+    BXPShared.$("nowNote").textContent = "waiting for data";
+    BXPShared.$("nowPm25").textContent = "—";
+    BXPShared.$("debt").textContent = "—";
+    BXPShared.$("count").textContent = "0";
+    BXPShared.$("sources").innerHTML = `<div class="row"><span class="k">No sources responded</span></div>`;
+    BXPShared.$("srcBadge").textContent = "Sources: none";
+    BXPShared.$("recent").innerHTML = `<div class="row"><span class="k">Waiting for data…</span></div>`;
   }
 
-  // Retention
-  const days = parseInt(localStorage.getItem("breathe.retention") || "30", 10);
-  if (days > 0 && all.length) {
-    const cutoff = Date.now() - days * 86400000;
-    const stale = all.filter(r => r.ts < cutoff);
-    stale.forEach(r => store.delete?.(r.id));
-  }
+  await BXPShared.applyRetention(BXPShared.store, "breathe.retention", 30);
 }
 
 function initMap(lat, lon) {
@@ -554,25 +248,21 @@ function initMap(lat, lon) {
     .addTo(state.map).bindPopup("Approximate area");
 }
 
-// ── Main cycle ────────────────────────────────────────────
-const FALLBACK = { lat: 5.6037, lon: -0.1870, label: "Accra (default)" }; // used when geolocation is denied
-
+// ── Main cycle ──────────────────────────────────────────
+const FALLBACK = { lat: 5.6037, lon: -0.1870, label: "Accra (default)" };
 async function sample() {
-  const raw = await location_();
+  const raw = await BXPShared.location_();
   const origin = raw ? { lat: raw.lat, lon: raw.lon } : FALLBACK;
-  const priv = raw ? applyPrivacy(raw.lat, raw.lon) : { lat: FALLBACK.lat, lon: FALLBACK.lon, label: FALLBACK.label };
-  $("locBadge").textContent = priv.label;
-  $("locBadge").classList.toggle("warn", !raw);
+  const priv = raw ? BXPShared.applyPrivacy(raw.lat, raw.lon, "breathe.precision") : { lat: FALLBACK.lat, lon: FALLBACK.lon, label: FALLBACK.label };
+  BXPShared.$("locBadge").textContent = priv.label;
+  BXPShared.$("locBadge").classList.toggle("warn", !raw);
 
-  // Query with the real coordinates, but only ever persist the
-  // coarsened ones the privacy setting allows.
-  const { vals, errors } = await fetchAll(origin.lat, origin.lon);
-
+  const { vals, errors } = await BXPShared.fetchAll(origin.lat, origin.lon, "breathe.node");
   if (!vals.length) {
     state.status = "No data: " + errors.join(", ");
-    $("sources").innerHTML = `<div class="row"><span class="k bad">${esc(state.status)}</span></div>`;
-    $("srcBadge").textContent = "Sources: none";
-    $("locBadge").classList.add("warn");
+    BXPShared.$("sources").innerHTML = `<div class="row"><span class="k bad">${BXPShared.esc(state.status)}</span></div>`;
+    BXPShared.$("srcBadge").textContent = "Sources: none";
+    BXPShared.$("locBadge").classList.add("warn");
     await render();
     return;
   }
@@ -581,125 +271,81 @@ async function sample() {
   const rec = {
     id: `${Date.now()}`,
     ts: Date.now(),
-    agents: vals,
-    sources: [...new Map(vals.map(v => [v.source, {
-      name: v.source,
-      kind: v.modelled ? "modelled" : "measured",
-      modelled: v.modelled
-    }])).values()],
+    agents: vals.map(a => ({ param: a.param, value: a.value, unit: a.unit, source: a.source, modelled: a.modelled, station: a.station })),
+    sources: [...new Map(vals.map(v => [v.source, { name: v.source, kind: v.modelled ? "modelled" : "measured", modelled: v.modelled }])).values()],
     errors
   };
-  await store.put(rec);
+  await BXPShared.store.put(rec);
   if (priv.lat != null) initMap(priv.lat, priv.lon);
   await render();
 }
 
-// ── Import / export ───────────────────────────────────────
+// ── Import / export ─────────────────────────────────────
 function exportBxp() {
-  store.recent(100000).then(all => {
-    const payload = {
-      bxpVersion: "2.0",
-      fileType: "reading",
-      source: "imported",
-      exportedAt: new Date().toISOString(),
-      readings: all
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `breathe-export-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+  BXPShared.exportBxp(BXPShared.store, `breathe-export-${new Date().toISOString().slice(0, 10)}.json`);
+}
+function importBxp() {
+  BXPShared.importBxp(BXPShared.store, n => {
+    render();
+    alert(`Imported ${n} reading${n === 1 ? "" : "s"}.`);
   });
 }
 
-function importBxp() {
-  const input = document.createElement("input");
-  input.type = "file";
-  input.accept = "application/json,.json";
-  input.onchange = e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = async () => {
-      let n = 0;
-      try {
-        const parsed = JSON.parse(reader.result);
-        const rows = Array.isArray(parsed) ? parsed : (parsed.readings || []);
-        for (const r of rows) {
-          if (!r || typeof r.ts !== "number") continue;
-          await store.put({ id: r.id || `${r.ts}`, ts: r.ts, agents: r.agents || [], sources: r.sources || [] });
-          n++;
-        }
-        await render();
-        alert(`Imported ${n} reading${n === 1 ? "" : "s"}.`);
-      } catch {
-        alert("That file could not be read as a Breathe export.");
-      }
-    };
-    reader.readAsText(file);
-  };
-  input.click();
-}
-
-// ── Privacy ───────────────────────────────────────────────
+// ── Privacy ─────────────────────────────────────────────
 const PREC_HINTS = [
   "Nothing is stored. Breathe still fetches data but keeps no coordinates at all.",
   "Coordinates rounded to 1 decimal (~10 km). Only your city is retained.",
   "Coordinates rounded to 2 decimals (~1 km). Good balance of usefulness and privacy.",
-  "Full precision retained. Best local data, highest sensitivity."
+  "Full precision retained. Best local data, highest sensitivity.",
 ];
-
 function openPrivacy() {
-  $("prec").value = ["none","city","area","exact"][precIndex()];
-  $("ret").value = localStorage.getItem("breathe.retention") || "30";
-  $("node").value = localStorage.getItem("breathe.node") || "";
-  $("precHint").textContent = PREC_HINTS[$("prec").selectedIndex] || "";
-  $("privacyDlg").showModal();
+  BXPShared.$("prec").value = ["none","city","area","exact"][BXPShared.precIndex("breathe.precision")];
+  BXPShared.$("ret").value = localStorage.getItem("breathe.retention") || "30";
+  BXPShared.$("node").value = localStorage.getItem("breathe.node") || "";
+  BXPShared.$("precHint").textContent = PREC_HINTS[BXPShared.$("prec").selectedIndex] || "";
+  BXPShared.$("privacyDlg").showModal();
 }
-
-$("prec").addEventListener("change", () => {
-  $("precHint").textContent = PREC_HINTS[$("prec").selectedIndex] || "";
+BXPShared.$("prec").addEventListener("change", () => {
+  BXPShared.$("precHint").textContent = PREC_HINTS[BXPShared.$("prec").selectedIndex] || "";
 });
-
-$("privacyDlg").addEventListener("close", async () => {
-  if ($("privacyDlg").returnValue === "save") {
-    localStorage.setItem("breathe.precision", $("prec").selectedIndex);
-    localStorage.setItem("breathe.retention", $("ret").value);
-    const node = $("node").value.trim();
+BXPShared.$("privacyDlg").addEventListener("close", async () => {
+  if (BXPShared.$("privacyDlg").returnValue === "save") {
+    localStorage.setItem("breathe.precision", BXPShared.$("prec").selectedIndex);
+    localStorage.setItem("breathe.retention", BXPShared.$("ret").value);
+    const node = BXPShared.$("node").value.trim();
     if (node) localStorage.setItem("breathe.node", node.replace(/\/+$/, ""));
     else localStorage.removeItem("breathe.node");
     await render();
     await sample();
   }
 });
-
-$("confirmDelete").addEventListener("click", async e => {
+BXPShared.$("confirmDelete").addEventListener("click", async e => {
   e.preventDefault();
-  await store.clear();
+  await BXPShared.store.clear();
   localStorage.clear();
-  $("dangerDlg").close();
+  BXPShared.$("dangerDlg").close();
   location.reload();
 });
 
-// ── Wire up ───────────────────────────────────────────────
-$("refreshBtn").addEventListener("click", sample);
-$("exportBtn").addEventListener("click", exportBxp);
-$("importBtn").addEventListener("click", importBxp);
-$("privacyBtn").addEventListener("click", openPrivacy);
+// ── Wire up ─────────────────────────────────────────────
+BXPShared.$("refreshBtn").addEventListener("click", sample);
+BXPShared.$("exportBtn").addEventListener("click", exportBxp);
+BXPShared.$("importBtn").addEventListener("click", importBxp);
+BXPShared.$("privacyBtn").addEventListener("click", openPrivacy);
 
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) render();
 });
 
+// ── Start ───────────────────────────────────────────────
 (async function start() {
   try {
-    await store.open();
+    await BXPShared.store.open(CONFIG);
     await render();
     await sample();
     setInterval(sample, CONFIG.intervalMs);
   } catch (err) {
-    $("locBadge").textContent = "Storage unavailable";
+    BXPShared.$("locBadge").textContent = "Storage unavailable";
     console.error(err);
   }
 })();

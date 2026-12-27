@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://bxpprotocol.github.io/exposure.html">
 <meta property="og:site_name" content="BXP Protocol">
 <meta property="og:title" content="BXP Exposure Passport — your breathing, your record">
-<meta property="og:description" content="See what you're breathing against WHO thresholds, log breath sessions, get daily/monthly reports and high-exposure notifications, export a portable .bxp.json ledger. No account, nothing uploaded.">
+<meta property="og:description" content="Free personal exposure ledger and breathwork pacer. Tracks air quality against WHO thresholds, logs breath sessions, generates daily/monthly exposure reports with high-exposure notifications, and exports a portable .bxp.json file. No account, nothing uploaded.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="BXP Exposure Passport — your breathing, your record">
 <meta name="twitter:description" content="One free app for personal exposure tracking, breathwork pacing, and exposure reports. Export .bxp.json for your doctor.">
@@ -31,216 +31,8 @@
 }
 </script>
 <meta name="color-scheme" content="dark">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#0a0c0a;
-  --surface:#131613;
-  --surface2:#1a1e1a;
-  --border:#2a2f2a;
-  --text:#f2f5f2;
-  --muted:#8a948a;
-  --muted2:#5f6a5f;
-  --good:#4ade80;
-  --bad:#f87171;
-  --warn:#fbbf24;
-  --info:#60a5fa;
-  --brand:#00d4c8;
-  --radius:14px;
-}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
-  padding:1rem;
-  -webkit-font-smoothing:antialiased;
-  touch-action: manipulation;
-}
-.wrap{max-width:900px;margin:0 auto}
-
-/* Header */
-header{
-  display:flex;flex-wrap:wrap;gap:1rem;
-  align-items:center;justify-content:space-between;
-  padding:.75rem 0 1.5rem;
-  border-bottom:1px solid var(--border);
-  margin-bottom:1rem;
-}
-.brand{font-size:1.15rem;font-weight:600;letter-spacing:-.02em}
-.brand span{color:var(--muted2);font-weight:400}
-.badges{display:flex;gap:.5rem;flex-wrap:wrap}
-.badge{
-  font:500 .72rem/1 system-ui,sans-serif;
-  padding:.4rem .65rem;border-radius:999px;
-  background:var(--surface);border:1px solid var(--border);
-  color:var(--muted);
-  white-space:nowrap;
-}
-
-/* Cards */
-.card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:1.25rem;
-  margin-bottom:1rem;
-}
-.card h2{
-  font:600 .72rem/1 system-ui,sans-serif;
-  letter-spacing:.1em;text-transform:uppercase;
-  color:var(--muted2);
-  margin-bottom:.9rem;
-}
-
-/* Stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-bottom:1rem}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem}
-.stat dt{font:500 .72rem/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2)}
-.stat dd{font-size:2.25rem;font-weight:600;line-height:1.1;margin-top:.5rem;font-variant-numeric:tabular-nums}
-.stat .note{font-size:.75rem;color:var(--muted2);margin-top:.25rem}
-.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
-
-/* Rows */
-.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.875rem}
-.row:last-child{border-bottom:0}
-.row .k{color:var(--muted)}
-.row .v{font-variant-numeric:tabular-nums;text-align:right}
-
-/* Timeline */
-.timeline{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:1rem}
-.timeline-head{background:var(--surface2);padding:.75rem 1.25rem;border-bottom:1px solid var(--border);font:500 .8rem/1 system-ui,sans-serif;color:var(--muted2);letter-spacing:.08em;text-transform:uppercase}
-.timeline-entry{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:grid;grid-template-columns:150px 1fr auto;gap:1rem;align-items:center}
-.timeline-entry:last-child{border-bottom:0}
-.timeline-entry .ts{font-size:.8rem;color:var(--muted2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.timeline-entry .detail{font-size:.875rem;color:var(--text)}
-.timeline-entry .detail .src{color:var(--muted);font-size:.75rem;margin-left:.4rem}
-.timeline-entry .badge-row{display:flex;gap:.4rem;flex-wrap:wrap}
-.timeline-entry .mini-badge{font-size:.65rem;padding:.2rem .5rem;border-radius:4px;border:1px solid var(--border);color:var(--muted2);background:var(--surface)}
-.timeline-entry .mini-badge.measured{color:var(--good);border-color:rgba(74,222,128,.3)}
-.timeline-entry .mini-badge.modelled{color:var(--warn);border-color:rgba(251,191,36,.3)}
-.timeline-entry .mini-badge.manual{color:var(--info);border-color:rgba(96,165,250,.3)}
-
-/* Breath circle */
-.circle-wrap{position:relative;width:240px;height:240px;margin:0 auto 1rem;border-radius:50%;border:1px solid var(--border);background:var(--surface2);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.circle{position:absolute;top:50%;left:50%;width:200px;height:200px;margin-top:-100px;margin-left:-100px;border-radius:50%;border:2px solid var(--brand);opacity:.15;transition:transform .1s linear,box-shadow .1s linear,opacity .1s linear;transform-origin:center}
-.circle.inhale{border-color:var(--good);box-shadow:0 0 30px rgba(74,222,128,.3);opacity:.4}
-.circle.hold{border-color:var(--warn);box-shadow:0 0 30px rgba(251,191,36,.3);opacity:.4}
-.circle.exhale{border-color:var(--bad);box-shadow:0 0 30px rgba(248,113,113,.3);opacity:.4}
-.center-text{position:relative;z-index:2;text-align:center}
-.phase{font:600 .9rem/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted2);margin-bottom:.25rem}
-.countdown{font:700 2.75rem/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--text)}
-.rounds{font:.8rem/1 system-ui,sans-serif;color:var(--muted);margin-top:.4rem}
-
-/* Controls */
-.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-bottom:1rem}
-.ctrl{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.85rem}
-.ctrl h3{font:.75rem/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted2);margin-bottom:.5rem}
-.ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-.ctrl-val{font:700 1.1rem/1 system-ui,sans-serif;color:var(--text)}
-.ctrl-btn{width:32px;height:32px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:700 1rem/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.ctrl-btn:hover{background:var(--surface);border-color:var(--muted)}
-.ctrl-btn:active{transform:scale(.95)}
-
-/* Presets */
-.presets{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
-.preset{font:.8rem/1 system-ui,sans-serif;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;white-space:nowrap}
-.preset:hover{border-color:var(--muted);background:var(--surface)}
-.preset.on{background:var(--brand);border-color:var(--brand);color:#06210f;font-weight:600}
-
-/* Actions */
-.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
-button,.btn{
-  font:500 .8rem/1 system-ui,sans-serif;
-  min-height:44px;padding:.6rem 1rem;
-  background:transparent;border:1px solid var(--border);border-radius:9px;
-  color:var(--text);cursor:pointer;transition:border-color .15s,background .15s;
-}
-button:hover,.btn:hover{border-color:var(--muted);background:var(--surface)}
-button:focus-visible{outline:2px solid var(--good);outline-offset:2px}
-button.primary{background:var(--good);border-color:var(--good);color:#06210f;font-weight:600}
-button.primary:hover{background:#3ec972;border-color:#3ec972}
-button.primary:disabled{opacity:.5;cursor:not-allowed}
-button.secondary{background:var(--surface2);color:var(--text)}
-button.warn{background:transparent;border-color:var(--bad);color:var(--bad)}
-button.warn:hover{background:rgba(248,113,113,.15)}
-
-/* Form */
-input,select,textarea{
-  width:100%;padding:.6rem;background:var(--bg);color:var(--text);
-  border:1px solid var(--border);border-radius:8px;font:inherit;font-size:.85rem;
-}
-label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.4rem}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1rem}
-
-/* Tabs */
-.tabs{display:flex;gap:.25rem;margin-bottom:1rem;border-bottom:1px solid var(--border)}
-.tab{padding:.75rem 1rem;font-size:.85rem;color:var(--muted);background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer}
-.tab.on{color:var(--text);border-bottom-color:var(--brand)}
-.tab-content{display:none}
-.tab-content.on{display:block}
-
-/* Alert */
-.alert{padding:.75rem 1rem;border-radius:8px;margin-bottom:1rem;font-size:.875rem;display:none}
-.alert.warn{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.25);color:#fbbf24}
-.alert.bad{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.25);color:#f87171}
-.alert.info{background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.25);color:#60a5fa}
-.alert.good{background:rgba(6,122,78,.1);border:1px solid rgba(6,122,78,.2);color:#067a4e}
-
-/* WHO bands */
-.who-band{display:flex;gap:.25rem;margin-top:.5rem;font-size:.75rem}
-.who-band span{padding:.2rem .5rem;border-radius:4px;border:1px solid var(--border);color:var(--muted2)}
-.who-band .good{color:var(--good)} .who-band .warn{color:var(--warn)} .who-band .bad{color:var(--bad)}
-
-/* Report */
-.report-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem}
-.report-card h3{font-size:.95rem;margin-bottom:.75rem;color:var(--text)}
-.report-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.875rem}
-.report-row:last-child{border-bottom:0}
-.report-row .label{color:var(--muted)}
-.report-row .value{font-variant-numeric:tabular-nums;font-weight:600}
-
-/* History */
-.history-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.75rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;font-size:.85rem}
-.history-item .time{color:var(--muted2);font-size:.75rem;white-space:nowrap}
-.history-item .detail{color:var(--muted)}
-.history-item .pm25{font-variant-numeric:tabular-nums;font-weight:600}
-
-/* Switch */
-.switch{display:flex;align-items:center;gap:.75rem}
-.switch input{width:44px;height:24px;appearance:none;background:var(--border);border-radius:12px;position:relative;cursor:pointer}
-.switch input:checked{background:var(--good)}
-.switch input::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:transform .2s}
-.switch input:checked::after{transform:translateX(20px)}
-
-/* Dialog */
-dialog{
-  background:var(--surface);color:var(--text);
-  border:1px solid var(--border);border-radius:var(--radius);
-  max-width:440px;width:calc(100% - 2rem);padding:0;
-}
-dialog::backdrop{background:rgba(0,0,0,.7)}
-.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--border)}
-.dlg-head h2{font-size:1rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text);margin:0}
-.dlg-body{padding:1.25rem;display:flex;flex-direction:column;gap:1rem}
-.dlg-foot{padding:1rem 1.25rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.5rem}
-.hint{font-size:.75rem;color:var(--muted2);margin-top:.4rem;line-height:1.5}
-
-/* Air card */
-.air-card{border-left:3px solid var(--brand)}
-.air-good{border-left-color:var(--good)}
-.air-warn{border-left-color:var(--warn)}
-.air-bad{border-left-color:var(--bad)}
-.air-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
-.air-pm25{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
-.air-label{font:.75rem/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted2)}
-.air-note{font-size:.8rem;color:var(--muted);margin-top:.25rem}
-
-footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.5rem 0;font-size:.8rem;color:var(--muted2)}
-footer a{color:var(--muted)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:520px){.stat dd{font-size:1.9rem}.circle-wrap{width:200px;height:200px}.circle{width:160px;height:160px;margin-top:-80px;margin-left:-80px}.countdown{font-size:2rem}}
-</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/shared.css">
 </head>
 <body>
 <div class="wrap">
@@ -325,50 +117,50 @@ footer a{color:var(--muted)}
     <h2>Paced breathing</h2>
     <p class="hint">Guided inhale/hold/exhale with visual circle. Air quality is checked before each session — if PM2.5 is above WHO guideline, you'll see a caution.</p>
     <div class="presets">
-      <button class="preset on" data-pattern='{"inhale":4,"hold":4,"exhale":4,"hold2":4,"rounds":4,"name":"Box"}' onclick="selectPreset(this)">Box 4·4·4·4</button>
-      <button class="preset" data-pattern='{"inhale":4,"hold":7,"exhale":8,"hold2":0,"rounds":4,"name":"4-7-8"}' onclick="selectPreset(this)">4-7-8</button>
-      <button class="preset" data-pattern='{"inhale":5,"hold":0,"exhale":5,"hold2":0,"rounds":6,"name":"Coherent"}' onclick="selectPreset(this)">Coherent 5·0·5</button>
-      <button class="preset" data-pattern='{"inhale":4,"hold":0,"exhale":6,"hold2":2,"rounds":5,"name":"Relax"}' onclick="selectPreset(this)">Relax 4·0·6·2</button>
+      <button class="preset on" data-pattern='{"inhale":4,"hold":4,"exhale":4,"hold2":4,"rounds":4,"name":"Box"}' onclick="Breather.selectPreset(this)">Box 4·4·4·4</button>
+      <button class="preset" data-pattern='{"inhale":4,"hold":7,"exhale":8,"hold2":0,"rounds":4,"name":"4-7-8"}' onclick="Breather.selectPreset(this)">4-7-8</button>
+      <button class="preset" data-pattern='{"inhale":5,"hold":0,"exhale":5,"hold2":0,"rounds":6,"name":"Coherent"}' onclick="Breather.selectPreset(this)">Coherent 5·0·5</button>
+      <button class="preset" data-pattern='{"inhale":4,"hold":0,"exhale":6,"hold2":2,"rounds":5,"name":"Relax"}' onclick="Breather.selectPreset(this)">Relax 4·0·6·2</button>
     </div>
     <div class="controls">
       <div class="ctrl">
         <h3>Inhale (s)</h3>
         <div class="ctrl-row">
-          <button class="ctrl-btn" onclick="adjust('inhale',-1)">−</button>
+          <button class="ctrl-btn" onclick="Breather.adjust('inhale',-1)">−</button>
           <span class="ctrl-val" id="valInhale">4</span>
-          <button class="ctrl-btn" onclick="adjust('inhale',1)">+</button>
+          <button class="ctrl-btn" onclick="Breather.adjust('inhale',1)">+</button>
         </div>
       </div>
       <div class="ctrl">
         <h3>Hold (s)</h3>
         <div class="ctrl-row">
-          <button class="ctrl-btn" onclick="adjust('hold',-1)">−</button>
+          <button class="ctrl-btn" onclick="Breather.adjust('hold',-1)">−</button>
           <span class="ctrl-val" id="valHold">4</span>
-          <button class="ctrl-btn" onclick="adjust('hold',1)">+</button>
+          <button class="ctrl-btn" onclick="Breather.adjust('hold',1)">+</button>
         </div>
       </div>
       <div class="ctrl">
         <h3>Exhale (s)</h3>
         <div class="ctrl-row">
-          <button class="ctrl-btn" onclick="adjust('exhale',-1)">−</button>
+          <button class="ctrl-btn" onclick="Breather.adjust('exhale',-1)">−</button>
           <span class="ctrl-val" id="valExhale">4</span>
-          <button class="ctrl-btn" onclick="adjust('exhale',1)">+</button>
+          <button class="ctrl-btn" onclick="Breather.adjust('exhale',1)">+</button>
         </div>
       </div>
       <div class="ctrl">
         <h3>Hold 2 (s)</h3>
         <div class="ctrl-row">
-          <button class="ctrl-btn" onclick="adjust('hold2',-1)">−</button>
+          <button class="ctrl-btn" onclick="Breather.adjust('hold2',-1)">−</button>
           <span class="ctrl-val" id="valHold2">4</span>
-          <button class="ctrl-btn" onclick="adjust('hold2',1)">+</button>
+          <button class="ctrl-btn" onclick="Breather.adjust('hold2',1)">+</button>
         </div>
       </div>
       <div class="ctrl" style="grid-column:span 2">
         <h3>Rounds</h3>
         <div class="ctrl-row">
-          <button class="ctrl-btn" onclick="adjust('rounds',-1)">−</button>
+          <button class="ctrl-btn" onclick="Breather.adjust('rounds',-1)">−</button>
           <span class="ctrl-val" id="valRounds">4</span>
-          <button class="ctrl-btn" onclick="adjust('rounds',1)">+</button>
+          <button class="ctrl-btn" onclick="Breather.adjust('rounds',1)">+</button>
         </div>
       </div>
     </div>
@@ -381,8 +173,8 @@ footer a{color:var(--muted)}
       </div>
     </div>
     <div class="actions">
-      <button class="primary" id="startBtn" onclick="toggleSession()">Start</button>
-      <button class="secondary" id="resetBtn" onclick="resetSession()">Reset</button>
+      <button class="primary" id="startBtn" onclick="Breather.toggleSession()">Start</button>
+      <button class="secondary" id="resetBtn" onclick="Breather.resetSession()">Reset</button>
     </div>
   </div>
 </div>
@@ -472,6 +264,8 @@ footer a{color:var(--muted)}
   Your ledger stays in this browser. Nothing is uploaded. Not a medical device — WHO thresholds are reference bands only.</p>
 </footer>
 
+</div>
+
 <dialog id="privacyDlg" aria-labelledby="privacyTitle">
   <form method="dialog">
   <div class="dlg-head">
@@ -522,513 +316,130 @@ footer a{color:var(--muted)}
   </form>
 </dialog>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/breather.js"></script>
 <script>
 "use strict";
 
-// ── Config ──────────────────────────────────────────────
+// ── Config (exposure.html) ──────────────────────────────
 const CONFIG = {
   db: "exposure-passport",
   store: "entries",
   ledgerName: "exposure-ledger.bxp.json",
   intervalMs: 15 * 60 * 1000,
-  whoPm25: 15,   // WHO 2021 24h guideline µg/m³
+  whoPm25: 15,
   whoPm10: 45,
   whoNo2: 25,
 };
-
-const SOURCES = [
-  { id: "open-meteo", name: "Open-Meteo", kind: "modelled", measurementType: "modelled" },
-  { id: "bxp-node",   name: "Local BXP node", kind: "measured", measurementType: "measured" },
-];
 
 const state = {
   loc: null, last: null, status: "", chainValid: false,
   pm25: null, airSource: "unknown", airModelled: true,
   notifEnabled: false,
-  // Breather state
-  pattern: { inhale:4, hold:4, exhale:4, hold2:4, rounds:4, name:"Box" },
-  phase: "idle",
-  phaseTimeLeft: 0,
-  roundIndex: 0,
-  timer: null,
-  startTime: null,
-  endTime: null,
-  completedRounds: 0,
-  audioCtx: null,
 };
 
-// ── SHA-256 ─────────────────────────────────────────────
-async function sha256hex(str) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
-}
-function stableSort(value) {
-  if (value === null || typeof value !== "object") return value;
-  if (Array.isArray(value)) return value.map(stableSort);
-  const sorted = {};
-  for (const key of Object.keys(value).sort()) sorted[key] = stableSort(value[key]);
-  return sorted;
-}
-function stableStringify(obj) { return JSON.stringify(stableSort(obj)); }
-async function entryHash(entry) {
-  const check = { ...entry }; delete check.entryHash;
-  return "sha256:" + await sha256hex(stableStringify(check));
-}
-
-// ── Storage (IndexedDB) ─────────────────────────────────
-const store = {
-  db: null,
-  open() {
-    return new Promise((res, rej) => {
-      const r = indexedDB.open(CONFIG.db, 1);
-      r.onupgradeneeded = e => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(CONFIG.store)) {
-          const s = db.createObjectStore(CONFIG.store, { keyPath: "id" });
-          s.createIndex("ts", "ts");
-        }
-      };
-      r.onsuccess = () => { store.db = r.result; res(); };
-      r.onerror = () => rej(r.error);
-    });
-  },
-  put(rec) {
-    return new Promise((res, rej) => {
-      const t = store.db.transaction(CONFIG.store, "readwrite");
-      t.objectStore(CONFIG.store).put(rec);
-      t.oncomplete = res; t.onerror = () => rej(t.error);
-    });
-  },
-  recent(limit = 500) {
-    return new Promise((res, rej) => {
-      const out = [];
-      const t = store.db.transaction(CONFIG.store, "readonly");
-      const cur = t.objectStore(CONFIG.store).index("ts").openCursor(null, "prev");
-      cur.onsuccess = e => {
-        const c = e.target.result;
-        if (c && out.length < limit) { out.push(c.value); c.continue(); }
-        else res(out);
-      };
-      cur.onerror = () => rej(cur.error);
-    });
-  },
-  async count() { return (await store.recent(100000)).length; },
-  delete(id) {
-    return new Promise((res, rej) => {
-      const t = store.db.transaction(CONFIG.store, "readwrite");
-      t.objectStore(CONFIG.store).delete(id);
-      t.oncomplete = res; t.onerror = () => rej(t.error);
-    });
-  },
-  async clear() {
-    return new Promise((res, rej) => {
-      const t = store.db.transaction(CONFIG.store, "readwrite");
-      t.objectStore(CONFIG.store).clear();
-      t.oncomplete = res; t.onerror = () => rej(t.error);
-    });
-  },
-};
-
-// ── Ledger file (.bxp.json, append-only, hash-chained) ──
-async function loadLedger() {
-  try {
-    const root = await navigator.storage.getDirectory();
-    const handle = await root.getFileHandle(CONFIG.ledgerName, { create: false });
-    const file = await handle.getFile();
-    const data = JSON.parse(await file.text());
-    return Array.isArray(data) ? data : (data.entries || []);
-  } catch { return []; }
-}
-async function saveLedger(entries) {
-  try {
-    const root = await navigator.storage.getDirectory();
-    const handle = await root.getFileHandle(CONFIG.ledgerName, { create: true });
-    const writable = await handle.createWritable();
-    await writable.write(new Blob([JSON.stringify(entries, null, 2)], { type: "application/json" }));
-    await writable.close();
-  } catch {
-    // Fallback: trigger download
-    const blob = new Blob([JSON.stringify(entries, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = CONFIG.ledgerName; a.click();
-    URL.revokeObjectURL(url);
-  }
-}
-async function appendLedgerEntry(entry) {
-  const entries = await loadLedger();
-  entry.previousHash = entries.length ? entries[entries.length - 1].entryHash : null;
-  entry.entryHash = await entryHash(entry);
-  entries.push(entry);
-  await saveLedger(entries);
-  return entry;
-}
-async function validateLedgerChain(entries) {
-  if (!entries.length) return { valid: true, errors: [], firstBrokenIndex: null };
-  for (let i = 0; i < entries.length; i++) {
-    const e = entries[i];
-    const expected = await entryHash({ ...e, entryHash: "" });
-    if (e.entryHash !== expected) return { valid: false, errors: [`Entry ${i}: entryHash mismatch`], firstBrokenIndex: i };
-    if (i === 0) {
-      if (e.previousHash !== null) return { valid: false, errors: ["Entry 0: genesis must have previousHash: null"], firstBrokenIndex: 0 };
-    } else {
-      if (e.previousHash !== entries[i - 1].entryHash) return { valid: false, errors: [`Entry ${i}: previousHash mismatch`], firstBrokenIndex: i };
-    }
-  }
-  return { valid: true, errors: [], firstBrokenIndex: null };
-}
-
-// ── Location ────────────────────────────────────────────
-const PRECISION = [
-  { decimals: null, label: "location not stored" },
-  { decimals: 1,    label: "city (~10 km)"  },
-  { decimals: 2,    label: "area (~1 km)"   },
-  { decimals: 6,    label: "exact"          },
-];
-function precIndex() {
-  const p = parseInt(localStorage.getItem("exposure.precision") ?? "2", 10);
-  return Number.isInteger(p) && p >= 0 && p <= 3 ? p : 2;
-}
-function location_() {
-  return new Promise(res => {
-    if (!navigator.geolocation) return res(null);
-    navigator.geolocation.getCurrentPosition(
-      p => res({ lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy }),
-      () => res(null),
-      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
-    );
-  });
-}
-function applyPrivacy(lat, lon) {
-  const { decimals, label } = PRECISION[precIndex()];
-  if (decimals === null) return { lat: null, lon: null, label };
-  return { lat: +lat.toFixed(decimals), lon: +lon.toFixed(decimals), label };
-}
-
-// ── Fetch air quality ───────────────────────────────────
-async function fetchOpenMeteo(lat, lon) {
-  const url = "https://air-quality-api.open-meteo.com/v1/air-quality"
-    + `?latitude=${lat}&longitude=${lon}`
-    + "&current=pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone"
-    + "&timezone=UTC";
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("Open-Meteo HTTP " + res.status);
-  const d = await res.json();
-  const c = d.current || {};
-  const out = [];
-  const push = (param, value, unit) => {
-    if (value == null || Number.isNaN(value)) return;
-    out.push({ param, value, unit, source: "Open-Meteo", modelled: true, station: "regional model" });
-  };
-  push("pm25", c.pm2_5, "µg/m³");
-  push("pm10", c.pm10, "µg/m³");
-  push("no2",  c.nitrogen_dioxide, "µg/m³");
-  push("o3",   c.ozone, "µg/m³");
-  push("so2",  c.sulphur_dioxide, "µg/m³");
-  push("co",   c.carbon_monoxide, "µg/m³");
-  return out;
-}
-async function fetchBXPNode(lat, lon) {
-  const base = (localStorage.getItem("exposure.node") || "").replace(/\/+$/, "") || "http://localhost:5000";
-  const url = `${base}/bxp/v2/nearby?lat=${lat}&lon=${lon}&radiusKm=25&limit=5`;
-  const res = await fetch(url, { headers: { Accept: "application/json" } });
-  if (!res.ok) throw new Error("BXP node HTTP " + res.status);
-  const d = await res.json();
-  const list = d.readings || d.data || [];
-  const out = [];
-  for (const r of list) {
-    for (const a of (r.agents || [])) {
-      if (a.value == null) continue;
-      const id = String(a.agentId || "").toLowerCase();
-      const param = id === "pm2_5" ? "pm25" : id;
-      out.push({
-        param,
-        value: a.value,
-        unit: a.unit || "µg/m³",
-        source: "Local BXP node",
-        modelled: false,
-        station: r.source || "bxp",
-      });
-    }
-  }
-  return out;
-}
-async function fetchAll(lat, lon) {
-  const results = await Promise.allSettled([fetchOpenMeteo(lat, lon), fetchBXPNode(lat, lon)]);
-  const vals = [], errors = [];
-  results.forEach((r, i) => {
-    if (r.status === "fulfilled") {
-      vals.push(...r.value);
-      if (!r.value.length) errors.push(SOURCES[i].name + " (no data)");
-    } else {
-      errors.push(SOURCES[i].name);
-    }
-  });
-  if (!vals.length) return { vals, errors: errors.length ? errors : ["no source returned data"] };
-  return { vals, errors };
-}
-
-// ── Score / WHO band ────────────────────────────────────
-function pm25Band(pm25) {
-  if (pm25 == null) return { value: null, label: "—", cls: "" };
-  if (pm25 <= CONFIG.whoPm25) return { value: Math.round(pm25 / CONFIG.whoPm25 * 25), label: "Good", cls: "good" };
-  if (pm25 <= 35) return { value: 25 + Math.round((pm25 - CONFIG.whoPm25) / 20 * 25), label: "Moderate", cls: "warn" };
-  if (pm25 <= 55) return { value: 50 + Math.round((pm25 - 35) / 20 * 25), label: "Poor", cls: "warn" };
-  return { value: Math.min(100, 75 + Math.round((pm25 - 55) / 45 * 25)), label: "Very poor", cls: "bad" };
-}
-
-// ── Notifications & Reports ─────────────────────────────
-async function enableNotifications() {
-  if (!("Notification" in window)) {
-    alert("Notifications not supported in this browser.");
-    return;
-  }
-  const perm = await Notification.requestPermission();
-  if (perm === "granted") {
-    state.notifEnabled = true;
-    localStorage.setItem("exposure.notif", "1");
-    $("notifBadge").textContent = "Notifications: on";
-    $("notifPrompt").style.display = "none";
-    scheduleChecks();
-    // Check current air immediately
-    if (state.pm25 != null && state.pm25 > CONFIG.whoPm25) {
-      sendHighExposureNotification(state.pm25);
-    }
-  } else {
-    alert("Notification permission denied. You can still use the app, but won't get alerts.");
-  }
-}
-function toggleNotif(type) {
-  const enabled = localStorage.getItem("exposure.notif_" + type) !== "0";
-  localStorage.setItem("exposure.notif_" + type, enabled ? "0" : "1");
-}
-function isNotifOn(type) {
-  return localStorage.getItem("exposure.notif_" + type) !== "0";
-}
-function scheduleChecks() {
-  // Check every minute for time-based reports + high exposure
-  setInterval(() => {
-    checkTimeBasedReports();
-    if (state.pm25 != null && state.pm25 > CONFIG.whoPm25 && isNotifOn("high")) {
-      sendHighExposureNotification(state.pm25);
-    }
-  }, 60000);
-}
-function checkTimeBasedReports() {
-  const now = new Date();
-  const keyDaily = "exposure.lastDaily";
-  const keyMonthly = "exposure.lastMonthly";
-  const today = now.toDateString();
-  const thisMonth = now.toISOString().slice(0, 7);
-
-  // Daily report at end of day (21:00 local)
-  if (isNotifOn("daily") && now.getHours() >= 21) {
-    const last = localStorage.getItem(keyDaily);
-    if (last !== today) {
-      generateDailyReport();
-      localStorage.setItem(keyDaily, today);
-    }
-  }
-  // Monthly report on last day of month (21:00 local)
-  if (isNotifOn("monthly") && now.getHours() >= 21) {
-    const tomorrow = new Date(now);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const isLastDay = tomorrow.getMonth() !== now.getMonth();
-    if (isLastDay) {
-      const last = localStorage.getItem(keyMonthly);
-      if (last !== thisMonth) {
-        generateMonthlyReport();
-        localStorage.setItem(keyMonthly, thisMonth);
-      }
-    }
-  }
-}
-async function generateDailyReport() {
-  const all = await store.recent(10000);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const entries = all.filter(e => e.ts >= today.getTime());
-  if (!entries.length) return;
-  const pm25Vals = entries.flatMap(e => e.agents.filter(a => a.param === "pm25").map(a => a.value)).filter(v => v != null);
-  const avg = pm25Vals.length ? (pm25Vals.reduce((a, b) => a + b, 0) / pm25Vals.length).toFixed(1) : "—";
-  const max = pm25Vals.length ? Math.max(...pm25Vals).toFixed(1) : "—";
-  const above = pm25Vals.filter(v => v > CONFIG.whoPm25).length;
-  const breathSessions = entries.filter(e => e.entry && e.entry.agents.some(a => a.agentId === "BREATH_SESSION")).length;
-  const body = `Daily exposure report (${today.toDateString()}):
-• Average PM2.5: ${avg} µg/m³
-• Peak PM2.5: ${max} µg/m³
-• Readings above WHO 24h guideline (15 µg/m³): ${above}
-• Breath sessions logged: ${breathSessions}
-• Total entries: ${entries.length}
-View full ledger in the app.`;
-  sendNotification("Daily exposure report", body);
-  showReportOutput(body);
-}
-async function generateMonthlyReport() {
-  const all = await store.recent(100000);
-  const now = new Date();
-  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-  const entries = all.filter(e => e.ts >= monthStart.getTime());
-  if (!entries.length) return;
-  const pm25Vals = entries.flatMap(e => e.agents.filter(a => a.param === "pm25").map(a => a.value)).filter(v => v != null);
-  const avg = pm25Vals.length ? (pm25Vals.reduce((a, b) => a + b, 0) / pm25Vals.length).toFixed(1) : "—";
-  const max = pm25Vals.length ? Math.max(...pm25Vals).toFixed(1) : "—";
-  const above = pm25Vals.filter(v => v > CONFIG.whoPm25).length;
-  const daysAbove = new Set(entries.filter(e => e.agents.some(a => a.param === "pm25" && a.value > CONFIG.whoPm25)).map(e => new Date(e.ts).toDateString())).size;
-  const breathSessions = entries.filter(e => e.entry && e.entry.agents.some(a => a.agentId === "BREATH_SESSION")).length;
-  const body = `Monthly exposure report (${now.toLocaleString("default", { month: "long", year: "numeric" })}):
-• Average PM2.5: ${avg} µg/m³
-• Peak PM2.5: ${max} µg/m³
-• Days above WHO 24h guideline (15 µg/m³): ${daysAbove}
-• Readings above guideline: ${above}
-• Breath sessions logged: ${breathSessions}
-• Total entries: ${entries.length}
-Export your .bxp.json ledger to share with your doctor.`;
-  sendNotification("Monthly exposure report", body);
-  showReportOutput(body);
-}
-function generateReport() {
-  generateDailyReport();
-}
-function sendHighExposureNotification(pm25) {
-  if (!state.notifEnabled || !isNotifOn("high")) return;
-  const now = new Date();
-  const lastKey = "exposure.lastHighNotif";
-  const last = parseInt(localStorage.getItem(lastKey) || "0", 10);
-  // Throttle: max one high-exposure notif per hour
-  if (now.getTime() - last < 60 * 60 * 1000) return;
-  localStorage.setItem(lastKey, now.getTime().toString());
-  sendNotification("High air exposure", `PM2.5 is ${pm25.toFixed(1)} µg/m³ — above the WHO 24h guideline (15 µg/m³). Consider staying indoors or limiting outdoor time.`);
-  showHighExposureAlert(pm25);
-}
-function sendNotification(title, body) {
-  if (!state.notifEnabled) return;
-  try { new Notification(title, { body, icon: "assets/icon-192.png" }); } catch {}
-}
-function showHighExposureAlert(pm25) {
-  $("highExposureAlert").style.display = "block";
-  $("highExposureDetail").textContent = `Reading: ${pm25.toFixed(1)} µg/m³ · WHO 24h guideline: 15 µg/m³`;
-}
-function showReportOutput(text) {
-  const out = $("reportOutput");
-  out.style.display = "block";
-  out.innerHTML = `<h3>Latest report</h3><div style="font-size:.85rem;white-space:pre-line">${text}</div>`;
-}
-
-// ── Render ──────────────────────────────────────────────
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
-const ago = ts => {
-  const m = Math.round((Date.now() - ts) / 60000);
-  if (m < 1) return "just now";
-  if (m < 60) return m + " min ago";
-  const h = Math.round(m / 60);
-  return h < 24 ? h + "h ago" : Math.round(h / 24) + "d ago";
-};
+// ── Tabs ────────────────────────────────────────────────
 function showTab(name) {
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("on"));
   document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("on"));
-  $(`tab-${name}`).classList.add("on");
-  $(`[data-tab="${name}"]`).classList.add("on");
+  BXPShared.$(`tab-${name}`).classList.add("on");
+  BXPShared.$(`[data-tab="${name}"]`).classList.add("on");
 }
-async function render() {
-  const all = await store.recent();
-  $("count").textContent = all.length;
 
-  const chain = await validateLedgerChain(all.map(e => ({ ...e, entryHash: e.entryHash, previousHash: e.previousHash })));
+// ── Render ──────────────────────────────────────────────
+async function render() {
+  const all = await BXPShared.store.recent();
+  BXPShared.$("count").textContent = all.length;
+
+  const chain = await BXPShared.validateLedgerChain(CONFIG.ledgerName);
   state.chainValid = chain.valid;
-  $("chainValid").textContent = chain.valid ? "Yes" : "No — tampered";
-  $("chainValid").className = chain.valid ? "good" : "bad";
+  BXPShared.$("chainValid").textContent = chain.valid ? "Yes" : "No — tampered";
+  BXPShared.$("chainValid").className = chain.valid ? "good" : "bad";
 
   const latest = all[0];
   if (latest) {
     state.last = latest;
     const pm25 = latest.agents.find(a => a.param === "pm25");
-    const b = pm25Band(pm25?.value);
-    $("nowPm25").textContent = pm25 ? pm25.value.toFixed(1) : "—";
-    $("nowPm25").className = pm25 && pm25.value > CONFIG.whoPm25 ? "bad" : "good";
-    $("nowPm25Label").textContent = pm25 ? `PM2.5 · ${b.label}` : "no PM2.5 reading";
-    $("whoBand").textContent = b.label;
-    $("whoBand").className = b.cls;
-    $("freshBadge") && ($("freshBadge").textContent = "Updated: " + ago(latest.ts));
+    const b = BXPShared.pm25Band(pm25?.value, CONFIG.whoPm25);
+    BXPShared.$("nowPm25").textContent = pm25 ? pm25.value.toFixed(1) : "—";
+    BXPShared.$("nowPm25").className = pm25 && pm25.value > CONFIG.whoPm25 ? "bad" : "good";
+    BXPShared.$("nowPm25Label").textContent = pm25 ? `PM2.5 · ${b.label}` : "no PM2.5 reading";
+    BXPShared.$("whoBand").textContent = b.label;
+    BXPShared.$("whoBand").className = b.cls;
     state.pm25 = pm25 ? pm25.value : null;
     state.airSource = latest.sources.length ? latest.sources[0].name : "unknown";
     state.airModelled = latest.sources.length ? latest.sources[0].modelled : true;
 
-    $("pollutants").innerHTML = latest.agents.length
+    BXPShared.$("pollutants").innerHTML = latest.agents.length
       ? latest.agents.map(a => `<div class="row">
-          <span class="k">${esc(a.param.toUpperCase())}${a.modelled ? " · modelled" : ""}</span>
-          <span class="v">${esc(a.value)} ${esc(a.unit)}</span>
+          <span class="k">${BXPShared.esc(a.param.toUpperCase())}${a.modelled ? " · modelled" : ""}</span>
+          <span class="v">${BXPShared.esc(a.value)} ${BXPShared.esc(a.unit)}</span>
         </div>`).join("")
       : `<div class="row"><span class="k">No pollutant data</span></div>`;
 
     const srcNames = [...new Set(latest.agents.map(a => a.source))];
-    $("srcBadge").textContent = "Sources: " + (srcNames.length || "none");
-    $("sourceHint").textContent = latest.agents.length
+    BXPShared.$("srcBadge").textContent = "Sources: " + (srcNames.length || "none");
+    BXPShared.$("sourceHint").textContent = latest.agents.length
       ? latest.agents.map(a => `${a.source} (${a.modelled ? "modelled" : "measured"})`).join(" · ")
       : "No data yet";
 
-    $("airCard").className = "card air-card " + (pm25 && pm25.value > CONFIG.whoPm25 ? "air-bad" : pm25 ? "air-good" : "");
-    $("airPm25").textContent = pm25 ? pm25.value.toFixed(1) : "—";
-    $("airNote").textContent = pm25 ? `PM2.5 · ${b.label} · ${state.airModelled ? "modelled" : "measured"}` : "—";
-    $("airStatus").textContent = state.airModelled ? "modelled · Open-Meteo" : "measured · BXP node";
+    BXPShared.$("airCard").className = "card air-card " + (pm25 && pm25.value > CONFIG.whoPm25 ? "air-bad" : pm25 ? "air-good" : "");
+    BXPShared.$("airPm25").textContent = pm25 ? pm25.value.toFixed(1) : "—";
+    BXPShared.$("airNote").textContent = pm25 ? `PM2.5 · ${b.label} · ${state.airModelled ? "modelled" : "measured"}` : "—";
+    BXPShared.$("airStatus").textContent = state.airModelled ? "modelled · Open-Meteo" : "measured · BXP node";
 
     // High exposure alert + notification
     if (pm25 && pm25.value > CONFIG.whoPm25) {
-      $("highExposureAlert").style.display = "block";
-      $("highExposureDetail").textContent = `Reading: ${pm25.value.toFixed(1)} µg/m³ · WHO 24h guideline: ${CONFIG.whoPm25} µg/m³`;
+      BXPShared.$("highExposureAlert").style.display = "block";
+      BXPShared.$("highExposureDetail").textContent = `Reading: ${pm25.value.toFixed(1)} µg/m³ · WHO 24h guideline: ${CONFIG.whoPm25} µg/m³`;
       if (state.notifEnabled && isNotifOn("high")) sendHighExposureNotification(pm25.value);
     } else {
-      $("highExposureAlert").style.display = "none";
+      BXPShared.$("highExposureAlert").style.display = "none";
     }
 
-    $("timelineBody").innerHTML = all.slice(0, 12).map(r => {
+    BXPShared.$("timelineBody").innerHTML = all.slice(0, 12).map(r => {
       const v = r.agents.find(a => a.param === "pm25")?.value;
       const isBreath = r.entry && r.entry.agents.some(a => a.agentId === "BREATH_SESSION");
       const pmClass = v != null && v > CONFIG.whoPm25 ? "bad" : v != null ? "good" : "";
       return `<div class="timeline-entry">
-        <span class="ts">${esc(new Date(r.ts).toLocaleString())}</span>
-        <div class="detail">${esc(isBreath ? "Breath session" : (r.note || r.source))}<span class="src"> · ${esc(r.source)} · ${r.measurementType || "modelled"}</span></div>
+        <span class="ts">${BXPShared.esc(new Date(r.ts).toLocaleString())}</span>
+        <div class="detail">${BXPShared.esc(isBreath ? "Breath session" : (r.note || r.source))}<span class="src"> · ${BXPShared.esc(r.source)} · ${r.measurementType || "modelled"}</span></div>
         <div class="badge-row">
-          <span class="mini-badge ${r.measurementType || 'modelled'}">${esc(r.measurementType || 'modelled')}</span>
-          <span class="mini-badge">${esc(r.locationPrecision || 'area')}</span>
+          <span class="mini-badge ${r.measurementType || 'modelled'}">${BXPShared.esc(r.measurementType || 'modelled')}</span>
+          <span class="mini-badge">${BXPShared.esc(r.locationPrecision || 'area')}</span>
           ${v != null ? `<span class="mini-badge ${pmClass}">${v.toFixed(1)} µg/m³</span>` : ""}
           ${isBreath ? `<span class="mini-badge manual">breath</span>` : ""}
         </div>
       </div>`;
     }).join("");
   } else {
-    $("nowPm25").textContent = "—";
-    $("whoBand").textContent = "—";
-    $("srcBadge").textContent = "Sources: none";
-    $("sourceHint").textContent = "No data yet";
-    $("airPm25").textContent = "—";
-    $("airNote").textContent = "—";
-    $("timelineBody").innerHTML = `<div class="row"><span class="k">No entries yet — refresh or add a note to begin</span></div>`;
+    BXPShared.$("nowPm25").textContent = "—";
+    BXPShared.$("whoBand").textContent = "—";
+    BXPShared.$("srcBadge").textContent = "Sources: none";
+    BXPShared.$("sourceHint").textContent = "No data yet";
+    BXPShared.$("airPm25").textContent = "—";
+    BXPShared.$("airNote").textContent = "—";
+    BXPShared.$("timelineBody").innerHTML = `<div class="row"><span class="k">No entries yet — refresh or add a note to begin</span></div>`;
   }
 
-  const days = parseInt(localStorage.getItem("exposure.retention") || "30", 10);
-  if (days > 0 && all.length) {
-    const cutoff = Date.now() - days * 86400000;
-    const stale = all.filter(r => r.ts < cutoff);
-    stale.forEach(r => store.delete(r.id));
-  }
+  await BXPShared.applyRetention(BXPShared.store, "exposure.retention", 30);
 }
 
 // ── Main cycle ──────────────────────────────────────────
 const FALLBACK = { lat: 5.6037, lon: -0.1870, label: "Accra (default)" };
 async function sample() {
-  const raw = await location_();
+  const raw = await BXPShared.location_();
   const origin = raw ? { lat: raw.lat, lon: raw.lon } : FALLBACK;
-  const priv = raw ? applyPrivacy(raw.lat, raw.lon) : { lat: FALLBACK.lat, lon: FALLBACK.lon, label: FALLBACK.label };
-  $("locBadge").textContent = priv.label;
-  $("locBadge").classList.toggle("warn", !raw);
+  const priv = raw ? BXPShared.applyPrivacy(raw.lat, raw.lon, "exposure.precision") : { lat: FALLBACK.lat, lon: FALLBACK.lon, label: FALLBACK.label };
+  BXPShared.$("locBadge").textContent = priv.label;
+  BXPShared.$("locBadge").classList.toggle("warn", !raw);
 
-  const { vals, errors } = await fetchAll(origin.lat, origin.lon);
+  const { vals, errors } = await BXPShared.fetchAll(origin.lat, origin.lon, "exposure.node");
   if (!vals.length) {
     state.status = "No data: " + errors.join(", ");
-    $("sourceHint").textContent = state.status;
-    $("locBadge").classList.add("warn");
+    BXPShared.$("sourceHint").textContent = state.status;
+    BXPShared.$("locBadge").classList.add("warn");
     await render();
     return;
   }
@@ -1041,7 +452,7 @@ async function sample() {
     note: null,
     entry: null,
   };
-  await store.put(rec);
+  await BXPShared.store.put(rec);
 
   // Append to ledger file
   const entry = {
@@ -1051,10 +462,10 @@ async function sample() {
     agents: vals.map(a => ({ agentId: a.param.toUpperCase(), value: a.value, unit: a.unit })),
     source: vals.some(a => a.source === "Local BXP node") ? "bxp-node" : "open-meteo",
     measurementType: vals.some(a => a.source === "Local BXP node") ? "measured" : "modelled",
-    locationPrecision: ["none","city","area","exact"][precIndex()],
+    locationPrecision: ["none","city","area","exact"][BXPShared.precIndex("exposure.precision")],
     qualityNotes: [],
   };
-  try { await appendLedgerEntry(entry); rec.entry = entry; } catch (err) { console.warn("Ledger append failed:", err); }
+  try { await BXPShared.appendLedgerEntry(CONFIG.ledgerName, entry); rec.entry = entry; } catch (err) { console.warn("Ledger append failed:", err); }
 
   // Update state for notifications
   const pm25 = vals.find(a => a.param === "pm25");
@@ -1072,12 +483,12 @@ async function sample() {
 
 // ── Manual entry ────────────────────────────────────────
 async function addManualEntry() {
-  const note = $("noteText").value.trim();
+  const note = BXPShared.$("noteText").value.trim();
   if (!note) return;
-  const source = $("noteSource").value;
-  const precision = $("notePrecision").value;
-  const raw = await location_();
-  const priv = raw ? applyPrivacy(raw.lat, raw.lon) : { lat: null, lon: null, label: "none" };
+  const source = BXPShared.$("noteSource").value;
+  const precision = BXPShared.$("notePrecision").value;
+  const raw = await BXPShared.location_();
+  const priv = raw ? BXPShared.applyPrivacy(raw.lat, raw.lon, "exposure.precision") : { lat: null, lon: null, label: "none" };
 
   const entry = {
     recordType: "exposure",
@@ -1098,15 +509,15 @@ async function addManualEntry() {
     note,
     entry,
   };
-  await store.put(rec);
-  try { await appendLedgerEntry(entry); } catch { /* OPFS may not be available */ }
-  $("noteText").value = "";
+  await BXPShared.store.put(rec);
+  try { await BXPShared.appendLedgerEntry(CONFIG.ledgerName, entry); } catch { /* OPFS may not be available */ }
+  BXPShared.$("noteText").value = "";
   await render();
 }
 
 // ── Import / export ─────────────────────────────────────
 function exportLedger() {
-  store.recent(100000).then(all => {
+  BXPShared.store.recent(100000).then(all => {
     const ledger = all.map(r => r.entry).filter(Boolean);
     const blob = new Blob([JSON.stringify(ledger, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
@@ -1139,10 +550,9 @@ function importLedger() {
             note: entry.qualityNotes?.join("; ") || null,
             entry,
           };
-          await store.put(rec);
+          await BXPShared.store.put(rec);
           n++;
         }
-        await saveLedger(entries);
         await render();
         alert(`Imported ${n} exposure entr${n === 1 ? "y" : "ies"}.`);
       } catch {
@@ -1162,267 +572,212 @@ const PREC_HINTS = [
   "Full precision retained. Best local data, highest sensitivity.",
 ];
 function openPrivacy() {
-  $("prec").value = ["none","city","area","exact"][precIndex()];
-  $("ret").value = localStorage.getItem("exposure.retention") || "30";
-  $("node").value = localStorage.getItem("exposure.node") || "";
-  $("precHint").textContent = PREC_HINTS[$("prec").selectedIndex] || "";
-  $("privacyDlg").showModal();
+  BXPShared.$("prec").value = ["none","city","area","exact"][BXPShared.precIndex("exposure.precision")];
+  BXPShared.$("ret").value = localStorage.getItem("exposure.retention") || "30";
+  BXPShared.$("node").value = localStorage.getItem("exposure.node") || "";
+  BXPShared.$("precHint").textContent = PREC_HINTS[BXPShared.$("prec").selectedIndex] || "";
+  BXPShared.$("privacyDlg").showModal();
 }
-$("prec").addEventListener("change", () => {
-  $("precHint").textContent = PREC_HINTS[$("prec").selectedIndex] || "";
+BXPShared.$("prec").addEventListener("change", () => {
+  BXPShared.$("precHint").textContent = PREC_HINTS[BXPShared.$("prec").selectedIndex] || "";
 });
-$("privacyDlg").addEventListener("close", async () => {
-  if ($("privacyDlg").returnValue === "save") {
-    localStorage.setItem("exposure.precision", $("prec").selectedIndex);
-    localStorage.setItem("exposure.retention", $("ret").value);
-    const node = $("node").value.trim();
+BXPShared.$("privacyDlg").addEventListener("close", async () => {
+  if (BXPShared.$("privacyDlg").returnValue === "save") {
+    localStorage.setItem("exposure.precision", BXPShared.$("prec").selectedIndex);
+    localStorage.setItem("exposure.retention", BXPShared.$("ret").value);
+    const node = BXPShared.$("node").value.trim();
     if (node) localStorage.setItem("exposure.node", node.replace(/\/+$/, ""));
     else localStorage.removeItem("exposure.node");
     await render();
     await sample();
   }
 });
-$("confirmDelete").addEventListener("click", async e => {
+BXPShared.$("confirmDelete").addEventListener("click", async e => {
   e.preventDefault();
-  await store.clear();
+  await BXPShared.store.clear();
   localStorage.clear();
-  $("dangerDlg").close();
+  BXPShared.$("dangerDlg").close();
   location.reload();
 });
 
-// ── Breather (paced breathing) ──────────────────────────
-async function audioCtx() {
-  if (state.audioCtx) return state.audioCtx;
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  state.audioCtx = new Ctx();
-  return state.audioCtx;
-}
-function playTone(freq, durationMs, type = "sine") {
-  return new Promise(resolve => {
-    try {
-      audioCtx().then(c => {
-        if (c.state === "suspended") c.resume();
-        const osc = c.createOscillator();
-        const gain = c.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, c.currentTime);
-        gain.gain.setValueAtTime(0.08, c.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + durationMs / 1000);
-        osc.connect(gain);
-        gain.connect(c.destination);
-        osc.start();
-        osc.stop(c.currentTime + durationMs / 1000);
-        osc.onended = () => resolve();
-      }).catch(() => resolve());
-    } catch { resolve(); }
+// ── Notifications & Reports ─────────────────────────────
+function enableNotifications() {
+  if (!("Notification" in window)) {
+    alert("Notifications not supported in this browser.");
+    return;
+  }
+  Notification.requestPermission().then(perm => {
+    if (perm === "granted") {
+      state.notifEnabled = true;
+      localStorage.setItem("exposure.notif", "1");
+      BXPShared.$("notifBadge").textContent = "Notifications: on";
+      BXPShared.$("notifPrompt").style.display = "none";
+      scheduleChecks();
+      if (state.pm25 != null && state.pm25 > CONFIG.whoPm25) {
+        sendHighExposureNotification(state.pm25);
+      }
+    } else {
+      alert("Notification permission denied. You can still use the app, but won't get alerts.");
+    }
   });
 }
-function vibrate(patternMs) {
-  try { if (navigator.vibrate) navigator.vibrate(patternMs); } catch {}
+function toggleNotif(type) {
+  const enabled = localStorage.getItem("exposure.notif_" + type) !== "0";
+  localStorage.setItem("exposure.notif_" + type, enabled ? "0" : "1");
 }
-const PHASES = ["inhale", "hold", "exhale", "hold2"];
-function startSession() {
-  if (state.timer) return;
-  const p = state.pattern;
-  if (p.inhale <= 0 && p.exhale <= 0) return;
-  // Air gate warning
-  if (state.pm25 != null && state.pm25 > CONFIG.whoPm25) {
-    // User sees alert; proceeds anyway
+function isNotifOn(type) {
+  return localStorage.getItem("exposure.notif_" + type) !== "0";
+}
+function scheduleChecks() {
+  setInterval(() => {
+    checkTimeBasedReports();
+    if (state.pm25 != null && state.pm25 > CONFIG.whoPm25 && isNotifOn("high")) {
+      sendHighExposureNotification(state.pm25);
+    }
+  }, 60000);
+}
+function checkTimeBasedReports() {
+  const now = new Date();
+  const keyDaily = "exposure.lastDaily";
+  const keyMonthly = "exposure.lastMonthly";
+  const today = now.toDateString();
+  const thisMonth = now.toISOString().slice(0, 7);
+
+  if (isNotifOn("daily") && now.getHours() >= 21) {
+    const last = localStorage.getItem(keyDaily);
+    if (last !== today) {
+      generateDailyReport();
+      localStorage.setItem(keyDaily, today);
+    }
   }
-  state.phase = "inhale";
-  state.phaseTimeLeft = p.inhale;
-  state.roundIndex = 0;
-  state.completedRounds = 0;
-  state.startTime = Date.now();
-  state.endTime = null;
-  $("startBtn").textContent = "Pause";
-  $("startBtn").classList.replace("primary", "warn");
-  $("resetBtn").disabled = false;
-  renderBreatherUI();
-  tickBreather();
-}
-function pauseSession() {
-  if (state.timer) { clearInterval(state.timer); state.timer = null; }
-  state.phase = "idle";
-  $("startBtn").textContent = "Resume";
-  $("startBtn").classList.replace("warn", "primary");
-  renderBreatherUI();
-}
-function resetSession() {
-  pauseSession();
-  state.phase = "idle";
-  state.phaseTimeLeft = state.pattern.inhale || 0;
-  state.roundIndex = 0;
-  state.completedRounds = 0;
-  state.startTime = null;
-  state.endTime = null;
-  $("startBtn").textContent = "Start";
-  $("startBtn").classList.replace("warn", "primary");
-  $("resetBtn").disabled = true;
-  renderBreatherUI();
-}
-function toggleSession() {
-  if (state.phase === "idle" || state.phase === "done") startSession();
-  else if (state.timer) pauseSession();
-  else startSession();
-}
-function tickBreather() {
-  if (state.timer) clearInterval(state.timer);
-  state.timer = setInterval(() => {
-    state.phaseTimeLeft -= 1;
-    if (state.phaseTimeLeft <= 0) advanceBreatherPhase();
-    renderBreatherUI();
-  }, 1000);
-  renderBreatherUI();
-}
-function advanceBreatherPhase() {
-  const p = state.pattern;
-  const idx = PHASES.indexOf(state.phase);
-  let nextIdx = idx + 1;
-  playBreatherCue(state.phase);
-  if (nextIdx >= PHASES.length) {
-    state.completedRounds++;
-    state.roundIndex++;
-    if (state.roundIndex >= p.rounds) { completeBreatherSession(); return; }
-    nextIdx = 0;
+  if (isNotifOn("monthly") && now.getHours() >= 21) {
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const isLastDay = tomorrow.getMonth() !== now.getMonth();
+    if (isLastDay) {
+      const last = localStorage.getItem(keyMonthly);
+      if (last !== thisMonth) {
+        generateMonthlyReport();
+        localStorage.setItem(keyMonthly, thisMonth);
+      }
+    }
   }
-  state.phase = PHASES[nextIdx];
-  state.phaseTimeLeft = p[state.phase];
-  renderBreatherUI();
 }
-function playBreatherCue(phase) {
-  const freq = { inhale: 520, hold: 650, exhale: 440, hold2: 580 }[phase] || 520;
-  const dur = phase === "hold" || phase === "hold2" ? 400 : 250;
-  playTone(freq, dur, phase === "hold" ? "square" : "sine").then(() => {
-    if (phase === "hold" || phase === "hold2") vibrate([100, 50, 100]);
-    else vibrate([150]);
-  });
+async function generateDailyReport() {
+  const all = await BXPShared.store.recent(10000);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const entries = all.filter(e => e.ts >= today.getTime());
+  if (!entries.length) return;
+  const pm25Vals = entries.flatMap(e => e.agents.filter(a => a.param === "pm25").map(a => a.value)).filter(v => v != null);
+  const avg = pm25Vals.length ? (pm25Vals.reduce((a, b) => a + b, 0) / pm25Vals.length).toFixed(1) : "—";
+  const max = pm25Vals.length ? Math.max(...pm25Vals).toFixed(1) : "—";
+  const above = pm25Vals.filter(v => v > CONFIG.whoPm25).length;
+  const breathSessions = entries.filter(e => e.entry && e.entry.agents.some(a => a.agentId === "BREATH_SESSION")).length;
+  const body = `Daily exposure report (${today.toDateString()}):
+• Average PM2.5: ${avg} µg/m³
+• Peak PM2.5: ${max} µg/m³
+• Readings above WHO 24h guideline (15 µg/m³): ${above}
+• Breath sessions logged: ${breathSessions}
+• Total entries: ${entries.length}
+View full ledger in the app.`;
+  sendNotification("Daily exposure report", body);
+  showReportOutput(body);
 }
-function completeBreatherSession() {
-  if (state.timer) { clearInterval(state.timer); state.timer = null; }
-  state.phase = "done";
-  state.endTime = Date.now();
-  $("startBtn").textContent = "Start";
-  $("startBtn").classList.replace("warn", "primary");
-  renderBreatherUI();
-  logBreatherSession();
-  render();
+async function generateMonthlyReport() {
+  const all = await BXPShared.store.recent(100000);
+  const now = new Date();
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+  const entries = all.filter(e => e.ts >= monthStart.getTime());
+  if (!entries.length) return;
+  const pm25Vals = entries.flatMap(e => e.agents.filter(a => a.param === "pm25").map(a => a.value)).filter(v => v != null);
+  const avg = pm25Vals.length ? (pm25Vals.reduce((a, b) => a + b, 0) / pm25Vals.length).toFixed(1) : "—";
+  const max = pm25Vals.length ? Math.max(...pm25Vals).toFixed(1) : "—";
+  const above = pm25Vals.filter(v => v > CONFIG.whoPm25).length;
+  const daysAbove = new Set(entries.filter(e => e.agents.some(a => a.param === "pm25" && a.value > CONFIG.whoPm25)).map(e => new Date(e.ts).toDateString())).size;
+  const breathSessions = entries.filter(e => e.entry && e.entry.agents.some(a => a.agentId === "BREATH_SESSION")).length;
+  const body = `Monthly exposure report (${now.toLocaleString("default", { month: "long", year: "numeric" })}):
+• Average PM2.5: ${avg} µg/m³
+• Peak PM2.5: ${max} µg/m³
+• Days above WHO 24h guideline (15 µg/m³): ${daysAbove}
+• Readings above guideline: ${above}
+• Breath sessions logged: ${breathSessions}
+• Total entries: ${entries.length}
+Export your .bxp.json ledger to share with your doctor.`;
+  sendNotification("Monthly exposure report", body);
+  showReportOutput(body);
 }
-function logBreatherSession() {
-  const p = state.pattern;
-  const durationS = Math.round((state.endTime - state.startTime) / 1000);
-  const entry = {
-    recordType: "exposure",
-    timestampUs: state.startTime * 1000,
-    location: { lat: null, lon: null },
-    agents: [
-      { agentId: "BREATH_SESSION", value: state.completedRounds, unit: "count" },
-      { agentId: "SESSION_DURATION_S", value: durationS, unit: "s" },
-      { agentId: "BREATH_PM25", value: state.pm25, unit: "ug/m3" },
-    ],
-    source: "manual",
-    measurementType: "manual",
-    locationPrecision: "none",
-    qualityNotes: [`Breathwork: ${p.name} ${p.inhale}·${p.hold}·${p.exhale}·${p.hold2}, ${state.completedRounds}/${p.rounds} rounds`],
-  };
-  const rec = {
-    id: `breath-${Date.now()}`,
-    ts: state.startTime,
-    agents: entry.agents.map(a => ({ param: a.agentId.toLowerCase(), value: a.value, unit: a.unit, source: "manual", modelled: false, station: "user" })),
-    sources: [{ name: "manual", kind: "user session", modelled: false }],
-    note: entry.qualityNotes.join("; "),
-    entry,
-  };
-  store.put(rec);
-  try { appendLedgerEntry(entry); } catch {}
+function generateReport() {
+  generateDailyReport();
 }
-function renderBreatherUI() {
-  const p = state.pattern;
-  const $phase = $("phase"), $cd = $("countdown"), $r = $("rounds");
-  const $circle = $("circle"), $wrap = $("circleWrap");
-  $wrap.className = "circle-wrap";
-  $circle.className = "circle";
-  if (state.phase === "idle") {
-    $phase.textContent = "Ready";
-    $cd.textContent = p.inhale;
-    $r.textContent = `0 / ${p.rounds} rounds`;
-    $circle.style.transform = "scale(1)";
-  } else if (state.phase === "done") {
-    $phase.textContent = "Complete";
-    $cd.textContent = "✓";
-    $r.textContent = `${state.completedRounds} / ${p.rounds} rounds`;
-    $circle.style.transform = "scale(1)";
-    $circle.classList.add("inhale");
+function sendHighExposureNotification(pm25) {
+  if (!state.notifEnabled || !isNotifOn("high")) return;
+  const now = new Date();
+  const lastKey = "exposure.lastHighNotif";
+  const last = parseInt(localStorage.getItem(lastKey) || "0", 10);
+  if (now.getTime() - last < 60 * 60 * 1000) return;
+  localStorage.setItem(lastKey, now.getTime().toString());
+  sendNotification("High air exposure", `PM2.5 is ${pm25.toFixed(1)} µg/m³ — above the WHO 24h guideline (15 µg/m³). Consider staying indoors or limiting outdoor time.`);
+  showHighExposureAlert(pm25);
+}
+function sendNotification(title, body) {
+  if (!state.notifEnabled) return;
+  try { new Notification(title, { body }); } catch {}
+}
+function showHighExposureAlert(pm25) {
+  BXPShared.$("highExposureAlert").style.display = "block";
+  BXPShared.$("highExposureDetail").textContent = `Reading: ${pm25.toFixed(1)} µg/m³ · WHO 24h guideline: ${CONFIG.whoPm25} µg/m³`;
+}
+function showReportOutput(text) {
+  const out = BXPShared.$("reportOutput");
+  out.style.display = "block";
+  out.innerHTML = `<h3>Latest report</h3><div style="font-size:.85rem;white-space:pre-line">${text}</div>`;
+}
+function testNotification() {
+  if (state.pm25 != null) {
+    sendNotification("Test notification", `PM2.5 is ${state.pm25.toFixed(1)} µg/m³`);
   } else {
-    const phaseLabels = { inhale: "Inhale", hold: "Hold", exhale: "Exhale", hold2: "Hold" };
-    $phase.textContent = phaseLabels[state.phase];
-    $cd.textContent = Math.max(0, state.phaseTimeLeft);
-    $r.textContent = `${state.roundIndex + 1} / ${p.rounds} rounds`;
-    $circle.classList.add(state.phase);
-    if (state.phase === "inhale") $circle.style.transform = "scale(1.15)";
-    else if (state.phase === "exhale") $circle.style.transform = "scale(0.85)";
-    else $circle.style.transform = "scale(1)";
+    sendNotification("Test notification", "Notifications are working.");
   }
-}
-function selectPreset(btn) {
-  document.querySelectorAll(".preset").forEach(b => b.classList.remove("on"));
-  btn.classList.add("on");
-  const pat = JSON.parse(btn.dataset.pattern);
-  state.pattern = pat;
-  $("valInhale").textContent = pat.inhale;
-  $("valHold").textContent = pat.hold;
-  $("valExhale").textContent = pat.exhale;
-  $("valHold2").textContent = pat.hold2;
-  $("valRounds").textContent = pat.rounds;
-  if (state.phase === "idle") renderBreatherUI();
-}
-function adjust(key, delta) {
-  const $el = $("val" + key.charAt(0).toUpperCase() + key.slice(1));
-  let v = parseInt($el.textContent) + delta;
-  if (key === "rounds") { if (v < 1) v = 1; if (v > 20) v = 20; }
-  else { if (v < 0) v = 0; if (v > 30) v = 30; }
-  $el.textContent = v;
-  state.pattern[key] = v;
-  if (state.phase === "idle") renderBreatherUI();
 }
 
 // ── Wire up ─────────────────────────────────────────────
-$("refreshBtn").addEventListener("click", sample);
-$("exportBtn").addEventListener("click", exportLedger);
-$("importBtn").addEventListener("click", importLedger);
-$("privacyBtn").addEventListener("click", openPrivacy);
-$("deleteBtn").addEventListener("click", () => $("dangerDlg").showModal());
-$("addNoteBtn").addEventListener("click", addManualEntry);
-document.getElementById("startBtn").addEventListener("click", toggleSession);
-document.getElementById("resetBtn").addEventListener("click", resetSession);
+BXPShared.$("refreshBtn").addEventListener("click", sample);
+BXPShared.$("exportBtn").addEventListener("click", exportLedger);
+BXPShared.$("importBtn").addEventListener("click", importLedger);
+BXPShared.$("privacyBtn").addEventListener("click", openPrivacy);
+BXPShared.$("deleteBtn").addEventListener("click", () => BXPShared.$("dangerDlg").showModal());
+BXPShared.$("addNoteBtn").addEventListener("click", addManualEntry);
+document.getElementById("startBtn").addEventListener("click", () => Breather.toggleSession());
+document.getElementById("resetBtn").addEventListener("click", () => Breather.resetSession());
 
 // Notification init
 if (localStorage.getItem("exposure.notif") === "1") {
   state.notifEnabled = true;
-  $("notifBadge").textContent = "Notifications: on";
+  BXPShared.$("notifBadge").textContent = "Notifications: on";
   scheduleChecks();
 } else if (Notification && Notification.permission === "granted") {
   state.notifEnabled = true;
-  $("notifBadge").textContent = "Notifications: on";
+  BXPShared.$("notifBadge").textContent = "Notifications: on";
   scheduleChecks();
 } else {
-  // Show prompt after first load
-  setTimeout(() => { $("notifPrompt").style.display = "block"; }, 3000);
+  setTimeout(() => { BXPShared.$("notifPrompt").style.display = "block"; }, 3000);
 }
 
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) render();
 });
 
+// ── Start ───────────────────────────────────────────────
 (async function start() {
   try {
-    await store.open();
+    await BXPShared.store.open(CONFIG);
     await render();
-    renderBreatherUI();
+    Breather.renderUI();
     await sample();
     setInterval(sample, CONFIG.intervalMs);
   } catch (err) {
-    $("locBadge").textContent = "Storage unavailable";
+    BXPShared.$("locBadge").textContent = "Storage unavailable";
     console.error(err);
   }
 })();
